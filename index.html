@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude gratuite — Groupe Joly Rénovation</title>
+<meta name="description" content="Étude gratuite et sans engagement : panneaux solaires, pompe à chaleur, solaire professionnel. Installateur RGE QualiPV.">
+<meta name="robots" content="index,follow">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- GOOGLE ADS : remplacez AW-XXXXXXXXXX et LABEL par vos identifiants de conversion (Google Ads > Objectifs > Conversions) -->
+<script>
+window.GADS_ID = '';          // ex. 'AW-123456789'
+window.GADS_LABEL = '';       // ex. 'AbCdEfGhIj'
+if (window.GADS_ID) {
+  var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GADS_ID; document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)}; gtag('js',new Date()); gtag('config',GADS_ID);
+}
+</script>
+<style>
+:root{--navy:#0f2a3d;--sun:#f5a623;--sun2:#e8901a;--green:#1f9d6b;--bg:#f4f6f9;--ink:#1b2733;--muted:#6b7a89;--line:#e3e8ee;--red:#d64545}
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header b{font-size:17px}header small{color:#9fc0d6;display:block;font-size:12px}
+header a{color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.1);padding:8px 12px;border-radius:9px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--navy),#16384f);color:#fff;padding:26px 20px 70px;text-align:center}
+.hero h1{margin:0 auto 8px;font-size:clamp(22px,5vw,32px);max-width:720px;line-height:1.2}
+.hero p{margin:0 auto;color:#cfe0ee;max-width:620px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.badges span{background:rgba(255,255,255,.12);border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600}
+.card{background:#fff;max-width:620px;margin:-50px auto 30px;border-radius:16px;box-shadow:0 10px 30px rgba(15,42,61,.12);padding:24px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+h2{font-size:20px;margin:0 0 14px}
+.opts{display:grid;gap:10px}.opts.two{grid-template-columns:1fr 1fr}
+.opt{border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;font-weight:700;background:#fff;text-align:left;font-size:15px;color:var(--ink)}
+.opt:hover{border-color:var(--sun)}.opt small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
+input[type=text],input[type=tel],input[type=email]{width:100%;padding:13px;border:2px solid var(--line);border-radius:10px;font:inherit}
+input:focus{outline:none;border-color:var(--sun)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;background:var(--sun);color:var(--navy);font-weight:800;font-size:17px;cursor:pointer}
+.btn:hover{background:var(--sun2)}.btn:disabled{opacity:.6}
+.back{background:none;border:0;color:var(--muted);margin-top:10px;cursor:pointer;font:inherit}
+.cons{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:14px;font-weight:500}
+.cons input{margin-top:3px;width:18px;height:18px;flex-shrink:0}
+.err{color:var(--red);font-size:14px;margin-top:10px;font-weight:600}
+.ok{text-align:center}.ok .ic{font-size:48px}
+.why{max-width:620px;margin:0 auto 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.why div{background:#fff;border-radius:12px;padding:14px;text-align:center;font-size:13px;color:var(--muted)}.why b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 30px;max-width:720px;margin:0 auto}
+.hp{position:absolute;left:-9999px}
+@media(max-width:540px){.opts.two,.row,.why{grid-template-columns:1fr}.card{margin:-50px 12px 24px;padding:18px}}
+</style>
+</head>
+<body>
+<header><div><b>Groupe Joly Rénovation</b><small>Installateur RGE · QualiPV</small></div><a href="tel:+33744797536">📞 07 44 79 75 36</a></header>
+<section class="hero"><h1 id="h1"></h1><p id="hp"></p>
+<div class="badges"><span>✓ Étude gratuite</span><span>✓ Sans engagement</span><span>✓ Réponse sous 24 h</span></div></section>
+<main class="card" id="app"></main>
+<section class="why"><div><b>RGE & QualiPV</b>Installateur certifié, éligible aux aides</div><div><b>Toute la France</b>Étude et pose par nos équipes</div><div><b>Clé en main</b>Démarches, raccordement, suivi</div></section>
+<footer>Groupe Joly Rénovation · SIRET 952 381 622 00044 · 8 rue de la Source, Draguignan · <a href="https://groupejolyrenovation.fr">groupejolyrenovation.fr</a><br>
+Vos données servent uniquement à vous recontacter au sujet de votre demande. Elles ne sont ni vendues ni cédées. Vous pouvez demander leur suppression à tout moment en écrivant à k.dujardin@joly-renovation.com.</footer>
+
+<script>
+const SB_URL='https://rssujupuuocfsskgkvxf.supabase.co', SB_KEY='sb_publishable_gtzfTLpmpKUNaIStrf7_iA_ZgneTHBV';
+const qs=new URLSearchParams(location.search);
+const T=['pv','pac','pro','garantie'].includes(qs.get('t'))?qs.get('t'):'pv';
+const TXT={
+ pv:{h:'Réduisez votre facture d\'électricité avec le solaire',p:'Découvrez en 1 minute combien vous pourriez économiser avec des panneaux solaires sur votre toit.'},
+ pac:{h:'Pompe à chaleur : chauffez-vous moins cher',p:'Vérifiez en 1 minute votre éligibilité aux aides et recevez une étude gratuite.'},
+ pro:{h:'Solaire pour professionnels : produisez votre propre électricité',p:'Bâtiment, hangar, parking : une étude gratuite de rentabilité pour votre entreprise.'},
+ garantie:{h:'Votre installateur solaire a disparu ? On reprend votre garantie',p:'Panne d\'onduleur, d\'optimiseurs ou de panneaux : nous reprenons le suivi de votre installation.'}
+};
+document.getElementById('h1').textContent=TXT[T].h; document.getElementById('hp').textContent=TXT[T].p;
+
+// Questions par tunnel : [clé, question, options [valeur, libellé, sous-texte]]
+const Q={
+ pv:[
+  ['logement','Vous êtes…',[['proprietaire_maison','Propriétaire d\'une maison'],['proprietaire_autre','Propriétaire (autre bien)'],['locataire','Locataire']]],
+  ['facture','Votre facture d\'électricité par mois ?',[['60','Moins de 80 €'],['110','80 à 150 €'],['200','150 à 250 €'],['300','Plus de 250 €']]],
+  ['toiture','Votre toiture',[['tuiles','Tuiles'],['ardoise','Ardoise'],['bac_acier','Bac acier / tôle'],['autre','Autre / je ne sais pas']]],
+  ['delai','Quand souhaitez-vous réaliser le projet ?',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
+ ],
+ pac:[
+  ['logement','Vous êtes…',[['proprietaire_maison','Propriétaire d\'une maison'],['proprietaire_autre','Propriétaire (autre bien)'],['locataire','Locataire']]],
+  ['chauffage','Votre chauffage actuel',[['fioul','Fioul'],['gaz','Gaz'],['electrique','Électrique (radiateurs)'],['bois','Bois / autre']]],
+  ['surface','Surface chauffée',[['80','Moins de 100 m²'],['125','100 à 150 m²'],['175','150 à 200 m²'],['220','Plus de 200 m²']]],
+  ['revenus','Personnes dans le foyer et revenus (pour les aides)',[['tres_modestes','Revenus très modestes'],['modestes','Revenus modestes'],['intermediaires','Revenus intermédiaires'],['superieurs','Revenus supérieurs'],['nsp','Je ne sais pas']]],
+  ['delai','Quand souhaitez-vous réaliser le projet ?',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
+ ],
+ pro:[
+  ['batiment','Type de bâtiment',[['hangar','Hangar / bâtiment agricole'],['entrepot','Entrepôt / atelier'],['bureaux','Bureaux / commerce'],['parking','Parking (ombrières)']]],
+  ['surface','Surface de toiture disponible',[['200','Moins de 300 m²'],['600','300 à 1 000 m²'],['1500','Plus de 1 000 m²'],['nsp','Je ne sais pas']]],
+  ['facture','Facture d\'électricité annuelle',[['3000','Moins de 5 000 €'],['12000','5 000 à 20 000 €'],['40000','Plus de 20 000 €'],['nsp','Je ne sais pas']]],
+  ['delai','Échéance du projet',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
+ ],
+ garantie:[
+  ['probleme','Quel est le problème ?',[['onduleur','Onduleur en panne'],['optimiseurs','Optimiseurs / micro-onduleurs'],['panneaux','Panneaux / production faible'],['suivi','Pas de panne, je veux un suivi']]],
+  ['installateur','Votre installateur',[['faillite','A fait faillite / disparu'],['injoignable','Ne répond plus'],['autre','Autre']]],
+  ['annee','Année d\'installation',[['avant2018','Avant 2018'],['2018_2021','2018 à 2021'],['apres2021','Après 2021']]]
+ ]
+};
+const steps=Q[T], A={};
+let i=0;
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function bar(){const n=steps.length+1;return `<div class="bar"><i style="width:${Math.round(100*i/n)+8}%"></i></div>`}
+function render(){
+  if(i<steps.length){
+    const [k,q,opts]=steps[i];
+    app.innerHTML=bar()+`<h2>${esc(q)}</h2><div class="opts ${opts.length===4?'two':''}">`+
+      opts.map(o=>`<button class="opt" data-v="${esc(o[0])}">${esc(o[1])}</button>`).join('')+`</div>`+
+      (i?`<button class="back" id="bk">← Retour</button>`:'');
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{A[k]=b.dataset.v; if(k==='logement'&&b.dataset.v==='locataire'){A._locataire=true} i++; render()});
+    const bk=document.getElementById('bk'); if(bk) bk.onclick=()=>{i--;render()};
+    return;
+  }
+  const pro=T==='pro';
+  app.innerHTML=bar()+`<h2>Dernière étape : où vous envoyer votre étude ?</h2>
+  <form id="f" novalidate>
+   ${pro?`<label>Société *</label><input type="text" name="societe" maxlength="120" required>`:''}
+   <div class="row"><div><label>Prénom</label><input type="text" name="prenom" maxlength="80" autocomplete="given-name"></div>
+   <div><label>Nom *</label><input type="text" name="nom" maxlength="80" required autocomplete="family-name"></div></div>
+   <label>Téléphone *</label><input type="tel" name="telephone" maxlength="20" required autocomplete="tel" placeholder="06 12 34 56 78">
+   <label>E-mail</label><input type="email" name="email" maxlength="120" autocomplete="email">
+   <div class="row"><div><label>Code postal *</label><input type="text" name="code_postal" maxlength="5" inputmode="numeric" required autocomplete="postal-code"></div>
+   <div><label>Ville</label><input type="text" name="ville" maxlength="100" autocomplete="address-level2"></div></div>
+   <label>Adresse</label><input type="text" name="adresse" maxlength="200" autocomplete="street-address">
+   <input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off">
+   <label class="cons"><input type="checkbox" name="consentement" required> J'accepte d'être recontacté(e) par Groupe Joly Rénovation par téléphone, SMS ou e-mail au sujet de ma demande.</label>
+   <div class="err" id="er"></div>
+   <button class="btn" id="go">Recevoir mon étude gratuite</button>
+   <button type="button" class="back" id="bk">← Retour</button>
+  </form>`;
+  document.getElementById('bk').onclick=()=>{i--;render()};
+  document.getElementById('f').onsubmit=send;
+}
+async function send(e){
+  e.preventDefault();
+  const f=e.target, v=n=>(f.elements[n]?f.elements[n].value:'').trim(), er=document.getElementById('er');
+  if(v('site_web')) return; // robot
+  const tel=v('telephone').replace(/[^\d+]/g,''), cp=v('code_postal');
+  if(!v('nom')) return er.textContent='Merci d\'indiquer votre nom.';
+  if(tel.replace('+','').length<9) return er.textContent='Merci d\'indiquer un numéro de téléphone valide.';
+  if(!/^\d{5}$/.test(cp)) return er.textContent='Merci d\'indiquer un code postal à 5 chiffres.';
+  if(T==='pro'&&!v('societe')) return er.textContent='Merci d\'indiquer le nom de la société.';
+  if(!f.elements.consentement.checked) return er.textContent='Merci de cocher la case pour être recontacté(e).';
+  er.textContent=''; const go=document.getElementById('go'); go.disabled=true; go.textContent='Envoi…';
+  const utm={}; ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','ttclid'].forEach(k=>{if(qs.get(k))utm[k]=qs.get(k).slice(0,150)});
+  const src=(utm.gclid?'Google Ads':utm.fbclid?'Facebook':utm.ttclid?'TikTok':utm.utm_source||document.referrer.replace(/^https?:\/\/([^/]+).*/,'$1')||'Direct').slice(0,200);
+  const row={tunnel:T,type_client:T==='pro'?'pro':'particulier',prenom:v('prenom')||null,nom:v('nom'),telephone:tel,email:v('email')||null,
+    societe:v('societe')||null,adresse:v('adresse')||null,code_postal:cp,ville:v('ville')||null,
+    details:Object.assign({},A,{utm,page:location.pathname}),source:src,consentement:true};
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/leads',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)});
+    if(!r.ok) throw new Error(r.status);
+    if(window.gtag&&window.GADS_ID&&window.GADS_LABEL) gtag('event','conversion',{send_to:GADS_ID+'/'+GADS_LABEL});
+    if(window.fbq) fbq('track','Lead');
+    app.innerHTML=`<div class="ok"><div class="ic">✅</div><h2>Merci ${esc(v('prenom')||'')}, votre demande est bien reçue !</h2>
+     <p>Un conseiller Groupe Joly Rénovation vous appelle sous 24 h ouvrées pour préparer votre étude gratuite.</p>
+     <p>Pressé ? Appelez-nous : <a href="tel:+33744797536"><b>07 44 79 75 36</b></a></p></div>`;
+  }catch(x){
+    go.disabled=false; go.textContent='Recevoir mon étude gratuite';
+    er.innerHTML='L\'envoi n\'a pas fonctionné. Réessayez ou appelez-nous au <a href="tel:+33744797536">07 44 79 75 36</a>.';
+  }
+}
+render();
+</script>
+</body>
+</html>
