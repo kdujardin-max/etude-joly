@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sous-traitance pose photovoltaïque et couverture bac acier — Groupe Joly Rénovation</title>
+<meta name="description" content="Installateurs, commerciaux, entreprises générales : confiez-nous la pose de vos panneaux photovoltaïques et de vos couvertures bac acier. Équipes RGE QualiPV 500, partout en France.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a3d;--sun:#f5a623;--sun2:#e8901a;--ink:#1b2733;--muted:#6b7a89;--line:#e3e8ee;--red:#d64545}
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#f4f6f9;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}header b{font-size:17px}header small{display:block;color:#9fc0d6;font-size:12px}
+header a{color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.1);padding:8px 12px;border-radius:9px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--navy),#16384f);color:#fff;padding:28px 20px 80px;text-align:center}.hero h1{margin:0 auto 10px;font-size:clamp(23px,5vw,34px);max-width:760px;line-height:1.2}.hero p{margin:0 auto;max-width:640px;color:#cfe0ee}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.badges span{background:rgba(255,255,255,.12);border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600}
+.card{background:#fff;max-width:680px;margin:-55px auto 24px;border-radius:16px;box-shadow:0 10px 30px rgba(15,42,61,.12);padding:24px}
+h2{font-size:20px;margin:0 0 14px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}.types button{border:2px solid var(--line);border-radius:12px;padding:14px 10px;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}.types button.on{border-color:var(--sun);background:#fff8ec}.types small{display:block;font-size:22px;margin-bottom:4px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}textarea{min-height:100px}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sun)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sec{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:20px 0 0;border-top:1px solid var(--line);padding-top:16px}
+.cons{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);font-weight:500;margin-top:14px}.cons input{width:18px;height:18px;margin-top:2px;flex-shrink:0}
+.btn{width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;background:var(--sun);color:var(--navy);font-weight:800;font-size:17px;cursor:pointer}.btn:hover{background:var(--sun2)}.btn:disabled{opacity:.6}
+.err{color:var(--red);font-weight:600;margin-top:10px}.hp{position:absolute;left:-9999px}
+.why{max-width:680px;margin:0 auto 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}.why div{background:#fff;border-radius:12px;padding:14px;text-align:center;font-size:13px;color:var(--muted)}.why b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 30px;max-width:720px;margin:0 auto}
+@media(max-width:560px){.types,.row,.why{grid-template-columns:1fr}.card{margin:-55px 12px 20px;padding:18px}}
+</style>
+</head>
+<body>
+<header><div><b>Groupe Joly Rénovation</b><small>Installateur RGE · QualiPV 500 · Couverture</small></div><a href="tel:+33744797536">📞 07 44 79 75 36</a></header>
+<section class="hero"><h1>Confiez-nous la pose de vos chantiers photovoltaïques et bac acier</h1>
+<p>Installateurs, commerciaux, régies, entreprises générales : nos équipes posent pour vous, partout en France, avec vos panneaux ou les nôtres.</p>
+<div class="badges"><span>✓ RGE QualiPV 500</span><span>✓ Pose PV résidentiel et pro</span><span>✓ Couverture bac acier</span><span>✓ Réponse sous 48 h</span></div></section>
+<main class="card" id="app">
+ <h2>Proposer un chantier</h2>
+ <div class="types" id="ty">
+  <button data-t="Pose photovoltaïque"><small>☀️</small>Pose PV</button>
+  <button data-t="Couverture bac acier"><small>🏭</small>Bac acier</button>
+  <button data-t="Pose PV + couverture bac acier"><small>☀️🏭</small>PV + bac acier</button>
+ </div>
+ <form id="f" novalidate>
+  <div class="sec">Le chantier</div>
+  <div class="row"><div><label>Code postal du chantier *</label><input name="code_postal" maxlength="5" inputmode="numeric" required></div><div><label>Ville</label><input name="ville" maxlength="80"></div></div>
+  <div class="row"><div><label>Puissance (kWc)</label><input name="kwc" type="number" step="any" min="0" placeholder="ex. 9"></div><div><label>Surface de toiture (m²)</label><input name="surface_m2" type="number" step="any" min="0" placeholder="ex. 640"></div></div>
+  <div class="row"><div><label>Type de bâtiment</label><select name="batiment"><option value="">—</option><option>Maison individuelle</option><option>Hangar agricole</option><option>Bâtiment industriel / entrepôt</option><option>Bâtiment commercial</option><option>Ombrière de parking</option><option>Autre</option></select></div>
+  <div><label>Matériel fourni par vous ?</label><select name="materiel_fourni"><option value="oui">Oui, nous fournissons</option><option value="non">Non, à fournir par vous</option><option value="partiel">En partie</option></select></div></div>
+  <div class="row"><div><label>Date souhaitée</label><input name="date_souhaitee" maxlength="40" placeholder="ex. mi-janvier"></div><div><label>Budget / tarif de pose proposé</label><input name="budget" maxlength="80" placeholder="ex. 180 €/kWc ou 25 €/m²"></div></div>
+  <label>Description (accès, hauteur, nature de la toiture, désamiantage…)</label><textarea name="description" maxlength="2000"></textarea>
+  <div class="sec">Votre entreprise</div>
+  <div class="row"><div><label>Société *</label><input name="societe" maxlength="120" required></div><div><label>SIRET</label><input name="siret" maxlength="17" inputmode="numeric"></div></div>
+  <div class="row"><div><label>Contact</label><input name="contact" maxlength="80"></div><div><label>Téléphone *</label><input name="telephone" type="tel" maxlength="20" required></div></div>
+  <label>E-mail</label><input name="email" type="email" maxlength="120">
+  <input class="hp" name="site_web" tabindex="-1" autocomplete="off">
+  <label class="cons"><input type="checkbox" name="consentement"> J'accepte que Groupe Joly Rénovation me recontacte au sujet de ce chantier.</label>
+  <div class="err" id="er"></div>
+  <button class="btn" id="go">Envoyer le chantier</button>
+ </form>
+</main>
+<section class="why"><div><b>Équipes qualifiées</b>RGE QualiPV 500, couvreurs expérimentés</div><div><b>Toute la France</b>Résidentiel, agricole, industriel</div><div><b>Clé en main</b>Pose, mise en service, Consuel possible</div></section>
+<footer>Groupe Joly Rénovation · SIRET 952 381 622 00044 · 8 rue de la Source, Draguignan · <a href="https://groupejolyrenovation.fr">groupejolyrenovation.fr</a><br>Vos informations servent uniquement à étudier votre chantier et à vous recontacter.</footer>
+<script>
+const SB_URL='https://rssujupuuocfsskgkvxf.supabase.co', SB_KEY='sb_publishable_gtzfTLpmpKUNaIStrf7_iA_ZgneTHBV';
+const qs=new URLSearchParams(location.search); let T=({pv:'Pose photovoltaïque',bac:'Couverture bac acier',mixte:'Pose PV + couverture bac acier'})[qs.get('t')]||'';
+const tyb=[...document.querySelectorAll('#ty button')]; const setT=t=>{ T=t; tyb.forEach(b=>b.classList.toggle('on',b.dataset.t===t)); }; tyb.forEach(b=>b.onclick=()=>setT(b.dataset.t)); if(T) setT(T);
+document.getElementById('f').onsubmit=async e=>{
+  e.preventDefault(); const f=e.target, v=n=>(f.elements[n].value||'').trim(), er=document.getElementById('er');
+  if(v('site_web')) return;
+  const tel=v('telephone').replace(/[^\d+]/g,''), cp=v('code_postal'), si=v('siret').replace(/\s/g,'');
+  if(!T) return er.textContent='Choisissez le type de chantier (PV, bac acier ou les deux).';
+  if(!/^\d{5}$/.test(cp)) return er.textContent='Indiquez le code postal du chantier (5 chiffres).';
+  if(!v('societe')) return er.textContent='Indiquez le nom de votre société.';
+  if(tel.replace('+','').length<9) return er.textContent='Indiquez un téléphone valide.';
+  if(si&&!/^\d{14}$/.test(si)) return er.textContent='Le SIRET doit contenir 14 chiffres.';
+  if(!f.elements.consentement.checked) return er.textContent='Cochez la case pour être recontacté.';
+  er.textContent=''; const go=document.getElementById('go'); go.disabled=true; go.textContent='Envoi…';
+  const n=k=>v(k)===''?null:Number(v(k).replace(',','.'));
+  const row={type_travaux:T,societe:v('societe'),contact:v('contact')||null,telephone:tel,email:v('email')||null,siret:si||null,code_postal:cp,ville:v('ville')||null,kwc:n('kwc'),surface_m2:n('surface_m2'),batiment:v('batiment')||null,materiel_fourni:v('materiel_fourni'),date_souhaitee:v('date_souhaitee')||null,budget:v('budget')||null,description:v('description')||null,consentement:true};
+  try{ const r=await fetch(SB_URL+'/rest/v1/st_recus',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}); if(!r.ok) throw 0;
+    document.getElementById('app').innerHTML='<div style="text-align:center"><div style="font-size:46px">✅</div><h2>Merci, votre chantier est bien reçu !</h2><p>Nous l\'étudions et vous rappelons sous 48 h ouvrées avec nos disponibilités et notre tarif.</p><p>Pressé ? <a href="tel:+33744797536"><b>07 44 79 75 36</b></a></p></div>';
+  }catch(x){ go.disabled=false; go.textContent='Envoyer le chantier'; er.innerHTML='L\'envoi n\'a pas fonctionné. Réessayez ou appelez-nous au <a href="tel:+33744797536">07 44 79 75 36</a>.'; }
+};
+</script>
+</body>
+</html>
