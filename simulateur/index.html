@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=f818713a-b3cd-4482-a34f-56aeedcb4cd3
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulateur d&#x27;aides | Groupe Joly Rénovation</title>
+<meta name="description" content="Solaire, pompe à chaleur, chauffe-eau, toiture : estimez vos aides et vos économies, puis un conseiller RGE vous rappelle.">
+<link rel="canonical" href="https://simulateur-joly.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Groupe Joly Rénovation">
+<meta property="og:url" content="https://simulateur-joly.netlify.app/">
+<meta property="og:title" content="Vos aides travaux, calculées en 2 minutes">
+<meta property="og:description" content="Solaire, pompe à chaleur, chauffe-eau, toiture : estimez vos aides et vos économies, puis un conseiller RGE vous rappelle.">
+<meta property="og:image" content="https://simulateur-joly.netlify.app/img/og-aides.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23EE6A1F'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2313213A'%3EJ%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: chantier-bleu header band, hero with the simulator card as the main object, proof + method + FAQ below */
+:root{
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#13213A; --muted:#55627A; --line:#DCE2EB;
+  --navy:#13213A; --navy-2:#1E3157; --orange:#EE6A1F; --orange-ink:#B9480B; --orange-soft:#FDEBDD;
+  --ok:#1C7A4A; --ok-soft:#E1F3E8; --warn:#9A6400; --warn-soft:#FBF0D6;
+  --wa:#1FA855;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Segoe UI",Roboto,Arial,sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1424; --surface:#14203A; --ink:#E9EEF6; --muted:#A3B0C6; --line:#26365A;
+  --navy:#0A1120; --navy-2:#1B2B4D; --orange:#F47B32; --orange-ink:#FFB07D; --orange-soft:#3A2414;
+  --ok:#5FD39A; --ok-soft:#123425; --warn:#F2C35B; --warn-soft:#3A2D0E; --wa:#36C46D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1424; --surface:#14203A; --ink:#E9EEF6; --muted:#A3B0C6; --line:#26365A;
+  --navy:#0A1120; --navy-2:#1B2B4D; --orange:#F47B32; --orange-ink:#FFB07D; --orange-soft:#3A2414;
+  --ok:#5FD39A; --ok-soft:#123425; --warn:#F2C35B; --warn-soft:#3A2D0E; --wa:#36C46D; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* top band */
+.band{background:#13213A;color:#fff}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:38px;height:38px;border-radius:6px;background:#EE6A1F;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;color:#13213A}
+.brand b{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.04em}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9D3E4}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid #3B4F78;border-radius:999px;padding:3px 10px;color:#E3E9F3}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#13213A 0%,#1E3157 100%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;padding-block:36px 40px;align-items:start}
+.pitch{color:#fff;padding-top:8px;min-width:0}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#EE6A1F;color:#13213A;font-weight:700;font-size:13px;padding:4px 10px;border-radius:4px;letter-spacing:.02em}
+.pitch h1{font-size:clamp(38px,5.4vw,60px);font-weight:800;margin:14px 0 12px;letter-spacing:-.005em}
+.pitch h1 em{font-style:normal;color:#F7A06B}
+.pitch p{color:#D3DBE8;font-size:18px;max-width:46ch;margin:0 0 18px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:8px;color:#E8EDF5}
+.ticks li{display:flex;gap:10px;align-items:baseline}
+.ticks li::before{content:"";flex:none;width:10px;height:10px;border-radius:2px;background:#EE6A1F;transform:translateY(-1px)}
+
+/* simulator card */
+.sim{background:var(--surface);border-radius:14px;box-shadow:0 18px 50px rgba(10,20,40,.25);border:1px solid var(--line);min-width:0;overflow:hidden}
+.sim-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);gap:10px}
+.sim-head span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{height:4px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
+.sim-body{padding:22px 20px 20px}
+.q{font-family:var(--display);font-size:28px;font-weight:700;margin:0 0 6px}
+.qs{color:var(--muted);margin:0 0 16px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;flex-direction:column;gap:2px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px 14px;cursor:pointer;min-height:58px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--orange)}
+.opt[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft)}
+.opt b{font-weight:700}
+.opt small{color:var(--muted);font-size:13px;line-height:1.35}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.btn{border:0;border-radius:var(--r);padding:12px 18px;font-weight:700;cursor:pointer}
+.btn-primary{background:var(--orange);color:#13213A}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--muted);padding-inline:4px}
+.field{display:grid;gap:4px}
+.field label{font-weight:600;font-size:14px}
+.field input,.field select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.field input:focus,.field select:focus{border-color:var(--orange);outline:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:4px}
+.consent input{margin-top:3px;accent-color:var(--orange);width:18px;height:18px;flex:none}
+.err{color:#C0392B;font-size:13px;min-height:1em}
+
+/* result */
+.verdict{display:flex;gap:12px;align-items:flex-start;border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+.verdict.good{background:var(--ok-soft);color:var(--ok)}
+.verdict.mid{background:var(--warn-soft);color:var(--warn)}
+.verdict p{margin:0;color:var(--ink);font-size:14px}
+.verdict strong{display:block;font-family:var(--display);font-size:20px}
+.cards{display:grid;gap:10px;margin-bottom:14px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.card h3{font-size:19px;font-weight:700}
+.card .amt{font-family:var(--display);font-weight:800;font-size:24px;color:var(--orange-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.card p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14px}
+.fine{font-size:12px;color:var(--muted);margin:0 0 14px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border-radius:var(--r);padding:14px 16px}
+.wa svg{width:22px;height:22px;flex:none}
+.alt{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
+.alt .num{font-weight:700;color:var(--ink);user-select:all;font-variant-numeric:tabular-nums}
+.linkbtn{background:none;border:0;color:var(--orange-ink);font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
+
+/* sections */
+section.block{padding-block:44px}
+.block h2{font-size:clamp(30px,3.6vw,40px);font-weight:800;margin-bottom:8px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 24px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.step::before{counter-increment:s;content:"Étape " counter(s);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:6px}
+.step h3{font-size:21px;margin-bottom:4px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.proof div{border-top:3px solid var(--orange);padding-top:10px}
+.proof b{font-family:var(--display);font-size:22px;display:block}
+.proof span{color:var(--muted);font-size:15px}
+details{border-bottom:1px solid var(--line);padding-block:14px}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{color:var(--muted);margin:8px 0 0;max-width:70ch}
+footer{background:#13213A;color:#C9D3E4;font-size:13px}
+footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;font-weight:600}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .opts,.grid2,.steps,.proof{grid-template-columns:1fr}
+  .pitch p{font-size:16px}
+  .q{font-size:24px}
+}
+@media (max-width:900px){.preset .pitch p,.preset .ticks{display:none}.preset .hero .wrap{padding-block:20px 28px;gap:16px}.preset .pitch h1{font-size:34px;margin:10px 0 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.opt-l{font-weight:400;color:var(--muted)}
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0}
+.rev .stars{color:var(--orange);letter-spacing:2px}
+.rev p{margin:6px 0 8px}
+.rev cite{font-style:normal;color:var(--muted);font-size:14px}
+@media (max-width:900px){.reviews{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header class="band">
+  <div class="wrap">
+    <a class="brand" href="https://groupejolyrenovation.fr" target="_blank" rel="noopener">
+      <span class="mark" aria-hidden="true">J</span>
+      <span><b>GROUPE JOLY</b><small>Rénovation énergétique</small></span>
+    </a>
+    <div class="badges" aria-label="Qualifications">
+      <span class="badge">RGE</span><span class="badge">QualiPV 500</span><span class="badge">Étude gratuite</span>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="pitch">
+      <span class="eyebrow" id="eyebrow">Installateur RGE · Gironde, Landes et toute la France</span>
+      <h1>Vos aides et vos économies, <em>calculées en 2 minutes</em></h1>
+      <p>Panneaux solaires, pompe à chaleur, chauffe-eau, toiture : répondez à quelques questions, voyez ce que vous pouvez toucher, et un conseiller vous rappelle au moment que vous choisissez.</p>
+      <ul class="ticks">
+        <li>Installateur certifié RGE et QualiPV 500</li>
+        <li>Estimation basée sur les barèmes publics en vigueur</li>
+        <li>Aucun démarchage : c'est vous qui choisissez le moment du rappel</li>
+      </ul>
+    </div>
+
+    <div class="sim" id="sim" aria-live="polite">
+      <div class="sim-head"><strong id="simTitle">Simulateur</strong><span id="stepCount"></span></div>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="sim-body" id="body"></div>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Comment ça se passe</h2>
+    <p class="lead">Aucun démarchage : c'est vous qui nous contactez, et vous choisissez le moment du rappel.</p>
+    <div class="steps">
+      <div class="step"><h3>Simulation</h3><p>Vous estimez vos aides et vos économies en ligne, en 2 minutes.</p></div>
+      <div class="step"><h3>Rappel sous 48 h</h3><p>Un conseiller vérifie votre éligibilité par téléphone ou WhatsApp, au créneau choisi.</p></div>
+      <div class="step"><h3>Visite technique</h3><p>Toiture, compteur, chauffage : on mesure sur place et on chiffre au juste prix.</p></div>
+      <div class="step"><h3>Dossiers et pose</h3><p>Nous montons MaPrimeRénov', CEE, mairie, Enedis et Consuel pour vous.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="proof">
+      <div><b>Démarches incluses</b><span>Mandat MaPrimeRénov', prime CEE, déclaration préalable, raccordement Enedis, Consuel.</span></div>
+      <div><b>Équipes locales</b><span>Basées en Gironde et dans les Landes, chantiers dans toute la France.</span></div>
+      <div><b>Reprise de SAV</b><span>Votre installateur a disparu ? Nous pouvons reprendre l'entretien de votre installation solaire.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <details><summary>Les montants affichés sont-ils garantis ?</summary><p>Non. Ce sont des estimations établies à partir des barèmes publics (MaPrimeRénov', primes CEE) et de moyennes de production solaire. Le montant définitif dépend de votre avis d'imposition, de votre logement et de l'accord des organismes. Il reste toujours une part à votre charge, que nous chiffrons précisément au devis.</p></details>
+    <details><summary>Pourquoi toutes ces questions ?</summary><p>Pour ne pas vous faire perdre de temps : avec ces réponses, le conseiller qui vous rappelle connaît déjà votre projet et peut vous dire tout de suite ce qui est possible, ou ce qui ne l'est pas.</p></details>
+    <details><summary>Y a-t-il encore des aides pour les panneaux solaires ?</summary><p>La prime à l'autoconsommation a été supprimée en 2026. Il reste la TVA réduite à 5,5 % pour les installations jusqu'à 9 kWc (sous conditions) et la revente du surplus. Le vrai gain, c'est l'électricité que vous ne payez plus.</p></details>
+    <details><summary>Et pour le chauffe-eau thermodynamique ?</summary><p>Depuis le 1er septembre 2026, il n'est plus financé par MaPrimeRénov' seul. La prime CEE reste accessible, avec un montant qui dépend de vos revenus.</p></details>
+    <details><summary>Que faites-vous de mes informations ?</summary><p>Elles servent uniquement à vous recontacter au sujet de votre projet. Elles ne sont ni revendues ni transmises à d'autres sociétés. Vous pouvez demander leur suppression à tout moment au 07 44 79 75 36.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Groupe Joly Rénovation · 5 B avenue Roger Lapébie, 33140 Villenave-d'Ornon · SIRET 952 381 622 00036</span>
+    <span>07 44 79 75 36 · groupejolyrenovation.fr</span>
+    <span>Pour un conseil neutre et gratuit sur vos travaux : France Rénov', 0 808 800 700 (france-renov.gouv.fr)</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- Formulaire caché détecté par Netlify Forms : chaque demande est enregistrée dans Netlify (onglet Forms) -->
+<form hidden method='post' name='lead'>
+  <input type="hidden" name="form-name" value="lead">
+  <input name="bot-field">
+  <input name="priorite"><input name="score"><input name="nom"><input name="telephone"><input name="email">
+  <input name="code_postal"><input name="rappel"><input name="profil"><input name="projet"><input name="delai">
+  <input name="financement"><input name="source"><input name="ref">
+  <textarea name="details"></textarea>
+</form>
+
+<script>
+(function(){
+// ===================== RÉGLAGES =====================
+const WA = "33744797536";
+const PHONE_TXT = "07 44 79 75 36";
+const LEAD_EMAIL = "k.dujardin@joly-renovation.com";   // adresse de réception des leads (ne pas changer)
+const PRIO_DEPTS = ["33","40","24","47","64","17","16"]; // zone d'intervention prioritaire
+const IDF = ["75","77","78","91","92","93","94","95"];
+const CEE_BONUS_END = Date.parse("2027-01-01T00:00:00+01:00"); // fin de la bonification CEE chauffe-eau
+
+// Plafonds de revenus MaPrimeRénov' 2026 hors Île-de-France [bleu, jaune, violet]
+const PLAF = {1:[17363,22259,31185],2:[25393,32553,45842],3:[30540,39148,55196],4:[35676,45735,64550],5:[40835,52348,73907]};
+const PLUS = [5151,6598,9357];
+function plafonds(n){ if(n<=5) return PLAF[n]; const b=PLAF[5]; return b.map((v,i)=>v+PLUS[i]*(n-5)); }
+const fmt = n => n.toLocaleString("fr-FR")+" €";
+const ceeBonus = Date.now() < CEE_BONUS_END;
+
+// ===================== SOURCE =====================
+let source = "";
+try{
+  const qs = new URLSearchParams(location.search);
+  source = qs.get("utm_source") || qs.get("src") || (location.hash||"").replace("#","");
+  if(window.SRC){ source = source ? window.SRC+"-"+source : window.SRC; document.body.classList.add("preset"); }
+}catch(e){}
+
+// ===================== QUESTIONS =====================
+const A = {};
+const CP = {id:"cp", cp:true, q:"Où se trouve le logement ?", s:"Le code postal suffit. Il sert à estimer l'ensoleillement et à vous envoyer l'équipe la plus proche."};
+const DELAI = {id:"delai", q:"Quand voulez-vous faire les travaux ?", o:[
+    ["vite","Dans les 3 mois",""],["3m","D'ici 3 à 6 mois",""],["6m","D'ici 6 à 12 mois",""],["info","Je me renseigne, sans date",""]]};
+const FIN = {id:"financement", q:"Comment pensez-vous financer le projet ?", s:"Pour vous présenter les bonnes options dès le premier appel.", o:[
+    ["comptant","Paiement comptant","Épargne"],["credit","Avec un financement","Crédit, éco-prêt à taux zéro"],
+    ["aides","Ça dépend des aides","Je décide selon le reste à charge"],["nsp","Je ne sais pas encore",""]]};
+const PART = [
+  {id:"projet", q:"Quel est votre projet ?", s:"Plusieurs choix possibles.", multi:true, o:[
+    ["pv","Panneaux solaires","Produire votre électricité"],
+    ["pac","Pompe à chaleur air/eau","Remplacer fioul, gaz ou radiateurs"],
+    ["cet","Chauffe-eau thermodynamique","Réduire le coût de l'eau chaude"],
+    ["bat","Batterie / pilotage","Stocker votre production"],
+    ["toit","Toiture / couverture","Réfection, désamiantage, bac acier"]]},
+  CP,
+  {id:"logement", q:"Ce logement, c'est…", o:[
+    ["maison_po","Ma maison, j'y habite","J'en suis propriétaire"],
+    ["maison_sec","Une maison secondaire","J'en suis propriétaire"],
+    ["bailleur","Une maison que je loue","Je suis propriétaire bailleur"],
+    ["appart","Un appartement","J'en suis propriétaire"],
+    ["loc","Je suis locataire",""]]},
+  {id:"age", q:"La maison a-t-elle plus de 15 ans ?", s:"Condition pour MaPrimeRénov'.", o:[["oui","Oui, plus de 15 ans",""],["non","Non, moins de 15 ans",""]], when:()=>has("pac")&&!out()},
+  {id:"chauffage", q:"Comment vous chauffez-vous aujourd'hui ?", o:[
+    ["elec","Électrique","Radiateurs, convecteurs"],["fioul","Fioul",""],["gaz","Gaz",""],["autre","Bois, PAC ou autre",""]], when:()=>(has("pac")||has("cet"))&&!out()},
+  {id:"facture", q:"Votre facture d'électricité par mois", s:"Une moyenne suffit.", o:[
+    ["f1","Moins de 80 €",""],["f2","80 à 150 €",""],["f3","150 à 250 €",""],["f4","Plus de 250 €",""]], when:()=>(has("pv")||has("bat"))&&!out()},
+  {id:"toitpv", q:"Votre toit le mieux exposé", s:"Pas besoin d'être précis, on vérifie lors de l'étude.", o:[
+    ["sud","Sud, sud-est ou sud-ouest",""],["eo","Est ou ouest",""],["nord","Plutôt nord",""],["nsp","Je ne sais pas","On regarde avec vous"]], when:()=>has("pv")&&!out()&&A.logement!=="appart"},
+  {id:"ombre", q:"Y a-t-il de l'ombre sur ce toit ?", o:[
+    ["non","Non, il est bien dégagé",""],["peu","Un peu","Un arbre, une cheminée"],["beaucoup","Beaucoup d'ombre",""]], when:()=>has("pv")&&!out()&&A.logement!=="appart"},
+  {id:"usages", q:"Chez vous, il y a…", s:"Plusieurs choix possibles. Ce sont ces usages qui rendent le solaire rentable.", multi:true, o:[
+    ["chauf_el","Chauffage électrique ou pompe à chaleur",""],["ve","Voiture électrique ou hybride rechargeable",""],
+    ["piscine","Piscine ou climatisation",""],["journee","Quelqu'un à la maison en journée","Télétravail, retraite"],["aucun","Rien de tout ça",""]], when:()=>has("pv")&&!out()&&A.logement!=="appart"},
+  {id:"foyer", q:"Combien de personnes dans votre foyer ?", s:"Selon votre avis d'imposition.", o:[
+    ["1","1",""],["2","2",""],["3","3",""],["4","4",""],["5","5",""],["6","6 ou plus",""]], when:()=>(has("pac")||has("cet"))&&!out()},
+  {id:"revenus", q:"Votre revenu fiscal de référence", s:"Ligne « revenu fiscal de référence » de votre avis d'imposition.", income:true, when:()=>(has("pac")||has("cet"))&&!out()},
+  Object.assign({}, DELAI, {when:()=>!out()}),
+  Object.assign({}, FIN, {when:()=>!out()}),
+  {id:"contact", form:"part"}
+];
+const PRO = [
+  {id:"activite", q:"Votre activité", o:[
+    ["commerce","Commerce / artisan",""],["agri","Exploitation agricole","Hangar, bâtiment d'élevage"],
+    ["indus","Industrie / entrepôt",""],["autre","Bureaux, collectivité, autre",""]]},
+  CP,
+  {id:"role", q:"Vous êtes…", o:[
+    ["dirigeant","Dirigeant ou associé","Je décide"],["gestion","Responsable technique ou achats","Je prépare la décision"],
+    ["autre","Je me renseigne pour quelqu'un",""]]},
+  {id:"toiture", q:"Surface de toiture ou de parking disponible", o:[
+    ["t1","Moins de 200 m²",""],["t2","200 à 500 m²",""],["t3","500 à 1 000 m²",""],["t4","Plus de 1 000 m²",""]]},
+  {id:"factpro", q:"Votre facture d'électricité par mois", o:[
+    ["p1","Moins de 500 €",""],["p2","500 à 2 000 €",""],["p3","2 000 à 5 000 €",""],["p4","Plus de 5 000 €",""]]},
+  {id:"projpro", q:"Ce qui vous intéresse", s:"Plusieurs choix possibles.", multi:true, o:[
+    ["auto","Autoconsommation","Baisser la facture"],["vente","Vente totale","Revenu de toiture"],
+    ["ombr","Ombrières de parking",""],["toitpro","Réfection de toiture","Bac acier, désamiantage"]]},
+  {id:"delai", q:"Votre horizon", o:[["vite","Dans les 3 mois",""],["3m","D'ici 3 à 6 mois",""],["6m","D'ici 6 à 12 mois",""],["info","Je me renseigne",""]]},
+  {id:"contact", form:"pro"}
+];
+const SAV = [
+  {id:"souci", q:"Quel est le problème ?", s:"Plusieurs choix possibles.", multi:true, o:[
+    ["ond","Onduleur en panne ou en erreur",""],["prod","Production en baisse",""],
+    ["fail","Mon installateur a disparu","Faillite, ne répond plus"],["entretien","Je veux un contrat d'entretien",""]]},
+  {id:"kwc", q:"Puissance de l'installation", o:[["k1","3 kWc ou moins",""],["k2","3 à 6 kWc",""],["k3","6 à 9 kWc",""],["k4","Plus de 9 kWc / je ne sais pas",""]]},
+  {id:"annee", q:"Année de pose", o:[["a1","Avant 2015",""],["a2","2015 à 2020",""],["a3","Depuis 2021",""]]},
+  CP,
+  {id:"contact", form:"sav"}
+];
+const START = {id:"profil", q:"Vous êtes…", o:[
+  ["part","Un particulier","Maison, appartement"],
+  ["pro","Un professionnel","Entreprise, commerce, agriculteur, collectivité"],
+  ["sav","Déjà équipé en panneaux","Panne, SAV, installateur disparu"]], one:true};
+
+function has(v){ return (A.projet||[]).includes(v); }
+// Hors cible : locataire, ou appartement pour un projet uniquement solaire/batterie
+function out(){ return A.logement==="loc" || (A.logement==="appart" && (A.projet||[]).every(p=>p==="pv"||p==="bat")); }
+function flow(){
+  const list = A.profil==="pro"?PRO : A.profil==="sav"?SAV : PART;
+  return [START].concat(list.filter(s=>!s.when||s.when()));
+}
+let idx = 0;
+
+// ===================== PRÉRÉGLAGES (pages /solaire/, /pompe-a-chaleur/…) =====================
+const PRESET = window.PRESET || null;
+const PRESET_TITLES = {
+  cet:"Calculez votre <em>prime chauffe-eau</em> en 2 minutes",
+  pv:"Ce que votre toit peut <em>produire et vous faire économiser</em>",
+  sav:"Votre installation solaire a un souci ? <em>Décrivez-le en 2 minutes</em>",
+  pac:"Pompe à chaleur : <em>vos aides calculées en 2 minutes</em>"
+};
+const PRESET_EYEBROW = {
+  pv:"Installateur RGE et QualiPV 500 · Gironde, Landes et toute la France",
+  sav:"Reprise de SAV : onduleur, production, installateur disparu",
+  pac:"Fioul, gaz ou radiateurs électriques : comparez vos aides",
+  cet: ceeBonus ? "Chauffe-eau thermodynamique : prime CEE bonifiée jusqu'au 31/12/2026" : "Chauffe-eau thermodynamique : votre prime CEE en 2 minutes"
+};
+const SIM_TITLES = {pv:"Simulateur solaire",pac:"Simulateur pompe à chaleur",cet:"Simulateur chauffe-eau",sav:"Diagnostic SAV"};
+function applyPreset(){
+  for(const k in A) delete A[k];
+  if(PRESET==="sav"){ A.profil="sav"; idx=1; }
+  else if(PRESET){ A.profil="part"; A.projet=[PRESET]; idx=2; }
+  else idx=0;
+}
+if(PRESET){
+  source = source ? "pub-"+PRESET+"-"+source : "pub-"+PRESET;
+  document.body.classList.add("preset");
+  if(PRESET_EYEBROW[PRESET]) document.getElementById("eyebrow").textContent = PRESET_EYEBROW[PRESET];
+  const h = document.querySelector(".pitch h1"); if(h && PRESET_TITLES[PRESET]) h.innerHTML = PRESET_TITLES[PRESET];
+  if(SIM_TITLES[PRESET]) document.getElementById("simTitle").textContent = SIM_TITLES[PRESET];
+}
+applyPreset();
+
+const body = document.getElementById("body");
+const bar = document.getElementById("bar");
+const stepCount = document.getElementById("stepCount");
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function navHtml(st,canNext){
+  const first = idx===0 || (PRESET && idx===(PRESET==="sav"?1:2));
+  return `<div class="nav">${!first?`<button type="button" class="btn btn-ghost" id="back">← Retour</button>`:"<span></span>"}
+    ${canNext!==undefined?`<button type="button" class="btn btn-primary" id="next" ${canNext?"":"disabled"}>Continuer</button>`:""}</div>`;
+}
+function bindNav(){
+  const bk=document.getElementById("back"); if(bk) bk.addEventListener("click",()=>{idx--;render();});
+}
+
+function render(){
+  const steps = flow();
+  if(idx>=steps.length){ return result(); }
+  const st = steps[idx];
+  const start = PRESET ? (PRESET==="sav"?1:2) : 0;
+  const total = Math.max(1, steps.length - start);
+  const pos = idx - start;
+  bar.style.width = Math.round(pos/total*100)+"%";
+  stepCount.textContent = st.form ? "Dernière étape" : "Question "+(pos+1)+" sur "+(total-1);
+  if(st.form) return form(st.form);
+  if(st.cp) return cpStep(st);
+  let opts = st.o;
+  if(st.income){
+    const n = Math.min(parseInt(A.foyer||"1",10), 6);
+    const p = plafonds(n);
+    const idf = IDF.includes((A.cp||"").slice(0,2));
+    opts = [["bleu","Jusqu'à "+fmt(p[0]),""],["jaune","De "+fmt(p[0]+1)+" à "+fmt(p[1]),""],
+            ["violet","De "+fmt(p[1]+1)+" à "+fmt(p[2]),""],["rose","Plus de "+fmt(p[2]),""],["nsp","Je préfère ne pas répondre","On le verra ensemble"]];
+    if(idf) st = Object.assign({}, st, {s:st.s+" Barème hors Île-de-France : le conseiller ajustera pour votre région."});
+  }
+  const cur = A[st.id];
+  body.innerHTML = `<h2 class="q">${st.q}</h2>${st.s?`<p class="qs">${st.s}</p>`:""}
+    <div class="opts ${st.one?"one":""}">${opts.map(o=>{
+      const on = st.multi ? (cur||[]).includes(o[0]) : cur===o[0];
+      return `<button type="button" class="opt" data-v="${o[0]}" aria-pressed="${on}"><b>${o[1]}</b>${o[2]?`<small>${o[2]}</small>`:""}</button>`}).join("")}</div>
+    ${navHtml(st, st.multi ? !!(cur||[]).length : undefined)}`;
+  body.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    const v=b.dataset.v;
+    if(st.multi){
+      let arr = new Set(A[st.id]||[]);
+      if(arr.has(v)) arr.delete(v); else { if(v==="aucun") arr=new Set(); else arr.delete("aucun"); arr.add(v); }
+      A[st.id]=[...arr];
+      body.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed", arr.has(x.dataset.v)));
+      document.getElementById("next").disabled = !arr.size;
+    } else {
+      if(st.id==="profil" && A.profil!==v){ for(const k in A) delete A[k]; }
+      A[st.id]=v; idx++; render();
+    }
+  }));
+  const nx=document.getElementById("next"); if(nx) nx.addEventListener("click",()=>{idx++;render();});
+  bindNav();
+}
+
+function cpStep(st){
+  body.innerHTML = `<h2 class="q">${st.q}</h2><p class="qs">${st.s}</p>
+    <form id="cpf" novalidate><div class="field"><label for="cpi">Code postal</label>
+    <input id="cpi" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="33000" value="${esc(A.cp||"")}"></div>
+    <div class="err" id="err"></div>${navHtml(st,true)}</form>`;
+  const inp=document.getElementById("cpi"); setTimeout(()=>inp.focus(),50);
+  document.getElementById("cpf").addEventListener("submit",e=>{e.preventDefault();go();});
+  document.getElementById("next").addEventListener("click",go);
+  function go(){
+    const v=inp.value.replace(/\s/g,"");
+    if(!/^\d{5}$/.test(v)) return document.getElementById("err").textContent="Le code postal doit comporter 5 chiffres.";
+    A.cp=v; idx++; render();
+  }
+  bindNav();
+}
+
+function form(kind){
+  const c = A.contact||{};
+  const offTarget = A.profil==="part" && out();
+  const head = offTarget
+    ? `<h2 class="q">On vous oriente quand même</h2><p class="qs">${A.logement==="loc"?"Les travaux doivent être décidés par le propriétaire du logement. Laissez vos coordonnées si vous voulez un conseil ou un argumentaire à lui transmettre.":"En appartement, un projet solaire passe par la copropriété. Laissez vos coordonnées pour un premier conseil."}</p>`
+    : `<h2 class="q">Où vous envoyer votre estimation ?</h2><p class="qs">Votre résultat s'affiche juste après. Un conseiller vous rappelle au créneau choisi pour confirmer les montants.</p>`;
+  body.innerHTML = `${head}
+  <form id="f" novalidate style="display:grid;gap:12px">
+    ${kind==="pro"?`<div class="field"><label for="soc">Société</label><input id="soc" autocomplete="organization" value="${esc(c.soc||"")}"></div>`:""}
+    <div class="grid2">
+      <div class="field"><label for="nom">Prénom et nom</label><input id="nom" autocomplete="name" required value="${esc(c.nom||"")}"></div>
+      <div class="field"><label for="tel">Téléphone mobile</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(c.tel||"")}" placeholder="06 12 34 56 78"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="mail">E-mail <span class="opt-l">(facultatif)</span></label><input id="mail" type="email" autocomplete="email" value="${esc(c.mail||"")}"></div>
+      <div class="field"><label for="moment">Meilleur moment pour vous rappeler</label>
+        <select id="moment">${["Dès que possible","Matin (9 h 30 – 12 h)","Midi (12 h – 14 h)","Après-midi (14 h – 18 h 30)","Samedi matin"].map(m=>`<option ${c.moment===m?"selected":""}>${m}</option>`).join("")}</select></div>
+    </div>
+    <input id="hp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <label class="consent"><input type="checkbox" id="ok" ${c.ok?"checked":""}><span>J'accepte d'être recontacté par Groupe Joly Rénovation par téléphone, WhatsApp ou e-mail au sujet de mon projet. Mes données ne sont ni revendues ni cédées.</span></label>
+    <div class="err" id="err"></div>
+    <div class="nav" style="margin-top:0"><button type="button" class="btn btn-ghost" id="back">← Retour</button><button class="btn btn-primary" type="submit" id="sub">Voir mon estimation</button></div>
+  </form>`;
+  document.getElementById("back").addEventListener("click",()=>{idx--;render();});
+  document.getElementById("f").addEventListener("submit",e=>{
+    e.preventDefault();
+    const g=id=>{const el=document.getElementById(id);return el?el.value.trim():""};
+    const d={soc:g("soc"),nom:g("nom"),tel:g("tel"),mail:g("mail"),moment:g("moment"),ok:document.getElementById("ok").checked};
+    const err=document.getElementById("err");
+    const telDigits=d.tel.replace(/\D/g,"");
+    if(d.nom.length<2) return err.textContent="Indiquez votre nom pour qu'on sache qui rappeler.";
+    if(!/^(0[1-9]\d{8}|33[1-9]\d{8})$/.test(telDigits)) return err.textContent="Le numéro doit comporter 10 chiffres, par exemple 06 12 34 56 78.";
+    if(/^0(\d)\1{8}$/.test(telDigits) || telDigits==="0612345678") return err.textContent="Ce numéro semble incomplet : vérifiez-le pour que le conseiller puisse vous joindre.";
+    if(d.mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.mail)) return err.textContent="L'adresse e-mail ne semble pas valide (ou laissez-la vide).";
+    if(!d.ok) return err.textContent="Cochez la case pour qu'on puisse vous recontacter.";
+    if(g("hp")) { idx++; return render(); } // robot
+    A.contact=d;
+    const btn=document.getElementById("sub"); btn.disabled=true; btn.textContent="Envoi…";
+    sendLead().then(ok=>{ sent=ok; idx++; render(); });
+  });
+}
+
+// ===================== CALCULS ET SCORE =====================
+const SUN_DEPTS = ["04","05","06","09","11","12","13","24","30","31","32","33","34","40","46","47","64","65","66","81","82","83","84","2A","2B","20"];
+function prodPerKwc(cp){ return SUN_DEPTS.includes((cp||"").slice(0,2)) ? 1300 : 1150; }
+const KWC = {f1:3,f2:4.5,f3:6,f4:9};
+const LABEL = {
+  pv:"Panneaux solaires",pac:"Pompe à chaleur air/eau",cet:"Chauffe-eau thermodynamique",bat:"Batterie / pilotage",toit:"Toiture / couverture",
+  maison_po:"Maison, propriétaire occupant",maison_sec:"Maison secondaire (propriétaire)",bailleur:"Propriétaire bailleur",appart:"Appartement (propriétaire)",loc:"Locataire",
+  elec:"Électrique",fioul:"Fioul",gaz:"Gaz",autre:"Autre",
+  f1:"< 80 €/mois",f2:"80–150 €/mois",f3:"150–250 €/mois",f4:"> 250 €/mois",
+  bleu:"Très modestes (bleu)",jaune:"Modestes (jaune)",violet:"Intermédiaires (violet)",rose:"Supérieurs (rose)",
+  vite:"Sous 3 mois","3m":"3 à 6 mois","6m":"6 à 12 mois",info:"Se renseigne",
+  comptant:"Comptant",credit:"Financement (crédit / éco-PTZ)",aides:"Selon les aides",
+  commerce:"Commerce / artisan",agri:"Agricole",indus:"Industrie / entrepôt",
+  dirigeant:"Dirigeant",gestion:"Resp. technique / achats",
+  t1:"< 200 m²",t2:"200–500 m²",t3:"500–1 000 m²",t4:"> 1 000 m²",
+  p1:"< 500 €/mois",p2:"500–2 000 €/mois",p3:"2 000–5 000 €/mois",p4:"> 5 000 €/mois",
+  auto:"Autoconsommation",vente:"Vente totale",ombr:"Ombrières",toitpro:"Réfection toiture",
+  ond:"Onduleur en panne",prod:"Production en baisse",fail:"Installateur disparu",entretien:"Contrat d'entretien",
+  sud:"Sud / SE / SO",eo:"Est ou ouest",nord:"Nord",nsp:"Ne sait pas",non:"Aucune",peu:"Un peu",beaucoup:"Beaucoup",
+  chauf_el:"Chauffage électrique / PAC",ve:"Véhicule électrique",piscine:"Piscine / clim",journee:"Présence en journée",aucun:"Aucun usage particulier",
+  k1:"≤ 3 kWc",k2:"3–6 kWc",k3:"6–9 kWc",k4:"> 9 kWc / ne sait pas",a1:"Avant 2015",a2:"2015–2020",a3:"Depuis 2021",
+  part:"Particulier",pro:"Professionnel",sav:"SAV installation existante"
+};
+const L = v => Array.isArray(v) ? v.map(x=>LABEL[x]||x).join(", ") : (LABEL[v]||v||"—");
+const PRIO_TXT = {
+  A:"A – CHAUD : rappeler sous 2 h ouvrées",
+  B:"B – QUALIFIÉ : rappeler dans la journée",
+  C:"C – À MÛRIR : rappel sous 48 h + suivi",
+  X:"X – HORS CIBLE : réponse courtoise, pas de visite"
+};
+
+function estimate(){
+  const cards=[]; let score=0; const notes=[], why=[];
+  const dep=(A.cp||"").slice(0,2);
+  const pts=(n,t)=>{ score+=n; if(n) why.push((n>0?"+":"")+n+" "+t); };
+  if(PRIO_DEPTS.includes(dep)) pts(1,"zone prioritaire");
+  if(A.delai==="vite") pts(3,"délai < 3 mois"); else if(A.delai==="3m") pts(2,"délai 3-6 mois"); else if(A.delai==="6m") pts(1,"délai 6-12 mois");
+  if(A.profil==="part"){
+    if(A.logement==="maison_po") pts(3,"propriétaire occupant"); else if(A.logement==="maison_sec"||A.logement==="bailleur") pts(1,"propriétaire non occupant");
+    if(A.financement && A.financement!=="nsp") pts(1,"financement envisagé");
+    if(out()) cards.push(["Premier conseil","gratuit",A.logement==="loc"?"Nous vous expliquons ce que le propriétaire peut faire et les aides auxquelles il peut prétendre.":"Nous vous expliquons comment présenter un projet solaire à votre copropriété."]);
+    else {
+    if(has("pv")){
+      const kwc = A.logement==="appart" ? null : KWC[A.facture||"f2"];
+      if(kwc){
+        let prod = Math.round(kwc*prodPerKwc(A.cp)/100)*100;
+        const U = A.usages||[];
+        const orient = {eo:0.85,nord:0.6}[A.toitpv]||1, ombre = {peu:0.9,beaucoup:0.75}[A.ombre]||1;
+        prod = Math.round(prod*orient*ombre/100)*100;
+        const autoc = has("bat")?0.65:Math.min(0.55, 0.4+(U.includes("journee")?0.1:0)+((U.includes("ve")||U.includes("piscine"))?0.05:0));
+        if(A.toitpv==="nord") { pts(-2,"toit nord"); notes.push("Un toit orienté au nord produit nettement moins : on vous dira franchement, lors de l'étude, si le projet vaut le coup."); }
+        if(A.ombre==="beaucoup") { pts(-1,"beaucoup d'ombre"); notes.push("L'ombre réduit beaucoup la production : nous la mesurons sur place avant toute proposition."); }
+        pts(Math.min(2, U.filter(u=>u!=="aucun").length),"usages en journée");
+        if(A.facture==="f3"||A.facture==="f4") pts(2,"facture > 150 €"); else if(A.facture==="f2") pts(1,"facture 80-150 €");
+        const eco = Math.round(prod*autoc*0.19/10)*10;
+        cards.push(["Panneaux solaires "+String(kwc).replace(".",",")+" kWc","≈ "+fmt(eco)+" / an",
+          `Production estimée ${prod.toLocaleString("fr-FR")} kWh/an, dont environ ${Math.round(autoc*100)} % consommés sur place (prix moyen retenu : 0,19 €/kWh). TVA à 5,5 % jusqu'à 9 kWc sous conditions, et revente du surplus.`]);
+      }
+    }
+    if(has("pac")){
+      const mpr = {bleu:5000,jaune:4000,violet:3000,rose:0}[A.revenus];
+      const ok = A.age==="oui" && (A.logement==="maison_po" || A.logement==="appart" || A.logement==="bailleur");
+      if(A.age==="non") pts(-1,"logement < 15 ans");
+      if(A.chauffage==="fioul"||A.chauffage==="gaz") pts(2,"chauffage fioul/gaz"); else if(A.chauffage==="elec") pts(1,"chauffage électrique");
+      if(ok && mpr) cards.push(["Pompe à chaleur air/eau","jusqu'à "+fmt(mpr),"MaPrimeRénov' par geste, plus une prime CEE si elle remplace du fioul, du gaz ou du charbon. Le total des aides est plafonné selon vos revenus."]);
+      else if(A.revenus==="rose") cards.push(["Pompe à chaleur air/eau","prime CEE","Votre tranche de revenus n'ouvre plus droit à MaPrimeRénov' par geste, mais la prime CEE reste accessible."]);
+      else if(A.revenus==="nsp") cards.push(["Pompe à chaleur air/eau","à préciser","Les aides dépendent de vos revenus : le conseiller les calcule avec vous au téléphone."]);
+      else cards.push(["Pompe à chaleur air/eau","prime CEE","MaPrimeRénov' demande un logement de plus de 15 ans occupé en résidence principale. La prime CEE reste possible."]);
+    }
+    if(has("cet")){
+      pts(1,"chauffe-eau");
+      if(A.revenus==="nsp") cards.push(["Chauffe-eau thermodynamique","prime CEE","Le montant dépend de vos revenus : le conseiller le calcule avec vous."]);
+      else {
+        const cee = {bleu:1000,jaune:750,violet:430,rose:430}[A.revenus]||430;
+        cards.push(["Chauffe-eau thermodynamique", ceeBonus?"≈ "+fmt(cee):"prime CEE",
+          ceeBonus?"Prime CEE bonifiée pour les travaux engagés jusqu'au 31 décembre 2026 (montant indicatif pour une maison). Ce chauffe-eau n'est plus financé par MaPrimeRénov' seul depuis le 1er septembre 2026."
+                  :"Prime CEE selon vos revenus, confirmée au devis. Ce chauffe-eau n'est plus financé par MaPrimeRénov' seul depuis le 1er septembre 2026."]);
+      }
+    }
+    if(has("bat") && !has("pv") && !out()) cards.push(["Batterie / pilotage","étude","On vérifie votre installation existante et ce qu'une batterie vous ferait gagner."]);
+    if(has("toit") && !out()) cards.push(["Toiture / couverture","devis gratuit","Diagnostic de la couverture, avec la pose de panneaux si c'est le bon moment."]);
+    }
+  }
+  if(A.profil==="pro"){
+    pts(({t1:1,t2:2,t3:3,t4:4})[A.toiture]||0,"surface "+L(A.toiture));
+    pts(({p1:0,p2:1,p3:2,p4:3})[A.factpro]||0,"facture "+L(A.factpro));
+    if(A.role==="dirigeant") pts(1,"décideur");
+    const surf = {t1:150,t2:350,t3:750,t4:1200}[A.toiture];
+    const kwc = Math.round(surf/5.5);
+    cards.push(["Potentiel solaire","≈ "+kwc+" kWc",`Ordre de grandeur pour ${L(A.toiture)} exploitables (environ 5,5 m² par kWc). Production estimée environ ${Math.max(1,Math.round(kwc*prodPerKwc(A.cp)/1000)).toLocaleString("fr-FR")} MWh par an.`]);
+    cards.push(["Étude technique","offerte","Analyse de vos courbes de consommation, de la charpente et du raccordement, puis rentabilité comparée autoconsommation et vente."]);
+  }
+  if(A.profil==="sav"){
+    const S=A.souci||[];
+    pts(5,"installation existante");
+    if(S.includes("ond")) pts(3,"onduleur en panne");
+    if(S.includes("prod")) pts(2,"production en baisse");
+    if(S.includes("fail")) pts(1,"installateur disparu");
+    cards.push(["Diagnostic de votre installation","sur rendez-vous","Contrôle de l'onduleur, des panneaux et de la production. Si votre installateur a disparu, nous pouvons reprendre l'entretien de votre installation."]);
+  }
+  let level;
+  if(A.profil==="part" && out()) level="X";
+  else if(score>=8 && A.delai!=="info" && A.delai!=="6m") level="A";
+  else if(A.profil==="sav" && score>=8) level="A";
+  else if(score>=5) level="B";
+  else level="C";
+  return {cards,level,notes,score,why};
+}
+
+function ref(r){ return r.level+"-"+(A.profil||"").toUpperCase()+"-"+(A.cp||"").slice(0,2)+"-"+Date.now().toString(36).slice(-4).toUpperCase(); }
+let REF="";
+function projetTxt(){ return A.profil==="pro" ? L(A.projpro) : A.profil==="sav" ? L(A.souci) : L(A.projet); }
+function details(r){
+  const c=A.contact; const lines=[];
+  lines.push("Nom : "+c.nom+(c.soc?" ("+c.soc+")":""));
+  lines.push("Téléphone : "+c.tel+(c.mail?" · "+c.mail:""));
+  lines.push("Code postal : "+A.cp);
+  lines.push("Rappel souhaité : "+c.moment);
+  if(A.profil==="part"){
+    lines.push("Projet : "+L(A.projet));
+    lines.push("Logement : "+L(A.logement)+(A.age?" · plus de 15 ans : "+A.age:""));
+    if(A.chauffage) lines.push("Chauffage actuel : "+L(A.chauffage));
+    if(A.facture) lines.push("Facture électricité : "+L(A.facture));
+    if(A.toitpv) lines.push("Toiture : "+L(A.toitpv)+" · ombre : "+L(A.ombre));
+    if(A.usages) lines.push("Usages : "+L(A.usages));
+    if(A.revenus) lines.push("Foyer : "+A.foyer+" pers. · revenus "+L(A.revenus));
+    if(A.financement) lines.push("Financement : "+L(A.financement));
+  } else if(A.profil==="pro"){
+    lines.push("Activité : "+L(A.activite)+" · "+L(A.role));
+    lines.push("Surface : "+L(A.toiture)+" · facture "+L(A.factpro));
+    lines.push("Intérêt : "+L(A.projpro));
+  } else {
+    lines.push("Problème : "+L(A.souci));
+    lines.push("Puissance : "+L(A.kwc)+" · pose "+L(A.annee));
+  }
+  if(A.delai) lines.push("Délai : "+L(A.delai));
+  r.cards.forEach(k=>lines.push("Estimation affichée : "+k[0]+" → "+k[1]));
+  lines.push("Score "+r.score+" ("+r.why.join(", ")+")");
+  return lines.join("\n");
+}
+let sent=false;
+function sendLead(){
+  const r = estimate(); REF = ref(r);
+  const c = A.contact;
+  const lead = {
+    "priorite":PRIO_TXT[r.level], "score":String(r.score), "nom":c.nom+(c.soc?" ("+c.soc+")":""), "telephone":c.tel, "email":c.mail||"",
+    "code_postal":A.cp||"", "rappel":c.moment, "profil":L(A.profil), "projet":projetTxt(), "delai":L(A.delai||"—"),
+    "financement":L(A.financement||"—"), "source":source||"direct", "ref":REF, "details":details(r)
+  };
+  const nf = new URLSearchParams(Object.assign({"form-name":"lead","bot-field":""}, lead)).toString();
+  const timeout = ms => new Promise(res=>setTimeout(()=>res(false),ms));
+  const p1 = fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:nf})
+    .then(res=>res.ok).catch(()=>false);
+  const fs = Object.assign({}, lead, {
+    _subject: "["+r.level+"] Lead "+projetTxt()+" · "+(A.cp||"")+" · "+c.nom+" · rappel "+c.moment,
+    _template:"table", _captcha:"false"
+  });
+  if(c.mail) fs._replyto = c.mail;
+  const p2 = fetch("https://formsubmit.co/ajax/"+LEAD_EMAIL, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(fs)})
+    .then(res=>res.ok).catch(()=>false);
+  // --- Envoi vers le CRM Joly Solaire (Supabase « joly-leads ») ---
+  const SB_URL='https://rssujupuuocfsskgkvxf.supabase.co', SB_KEY='sb_publishable_gtzfTLpmpKUNaIStrf7_iA_ZgneTHBV';
+  const prj=[].concat(A.projet||[]);
+  const rep=Object.assign({},A); delete rep.contact;
+  const row={
+    tunnel: A.profil==='pro'?'pro':(A.profil==='sav'?'garantie':(prj.indexOf('pac')>-1&&prj.indexOf('pv')<0?'pac':'pv')),
+    type_client: A.profil==='pro'?'pro':'particulier',
+    nom:String(c.nom||'').slice(0,80)||'Sans nom', societe:c.soc?String(c.soc).slice(0,120):null,
+    telephone:String(c.tel||'').replace(/[^0-9+]/g,'').slice(0,25), email:c.mail?String(c.mail).slice(0,120):null,
+    code_postal:String(A.cp||'').trim(),
+    source:('Simulateur · '+(source||'direct')).slice(0,200),
+    details:{simulateur:true, ref:REF, priorite:PRIO_TXT[r.level], score:r.score, rappel:c.moment, projet:projetTxt(), delai:L(A.delai||'—'), financement:L(A.financement||'—'), reponses:rep, texte:String(details(r)).slice(0,2500)},
+    consentement:true
+  };
+  const p3 = fetch(SB_URL+'/rest/v1/leads',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)})
+    .then(res=>res.ok).catch(()=>false);
+  return Promise.race([Promise.all([p1,p2,p3]).then(a=>a[0]||a[1]||a[2]), timeout(6000)]);
+}
+
+function waText(r){
+  return "Bonjour Groupe Joly Rénovation, je viens de faire la simulation ("+projetTxt()+", "+(A.cp||"")+"). Réf. "+REF+".\n"
+    +(sent?"":"\n"+details(r)+"\n")
+    +"\nJe vous envoie une photo de ma facture d'électricité"+((A.profil==="part"&&has("pv"))||A.profil==="pro"?" et de mon toit":"")+" pour préparer l'étude.";
+}
+
+function result(){
+  const r = estimate();
+  bar.style.width="100%"; stepCount.textContent="Votre estimation";
+  const prenom = esc(((A.contact||{}).nom||"").split(" ")[0]);
+  const moment = (A.contact||{}).moment||"";
+  const href = "https://wa.me/"+WA+"?text="+encodeURIComponent(waText(r));
+  let verdict;
+  if(!sent) verdict = `<div class="verdict mid"><div><strong>Votre demande n'est pas encore partie</strong><p>La connexion a coupé. Envoyez-la en un clic sur WhatsApp ci-dessous, ou appelez le ${PHONE_TXT}.</p></div></div>`;
+  else if(r.level==="X") verdict = `<div class="verdict mid"><div><strong>Merci ${prenom}, c'est noté</strong><p>Votre situation demande l'accord du propriétaire ou de la copropriété. Un conseiller vous rappelle pour vous orienter, sans engagement.</p></div></div>`;
+  else verdict = `<div class="verdict good"><div><strong>C'est noté, ${prenom} : votre demande est bien partie</strong><p>Un conseiller vous rappelle ${moment==="Dès que possible"?"dès que possible, sous 48 h ouvrées maximum":"au créneau choisi ("+esc(moment.toLowerCase())+")"} depuis le ${PHONE_TXT}. Référence ${REF}.</p></div></div>`;
+  body.innerHTML = `
+    ${verdict}
+    <div class="cards">${r.cards.map(c=>`<div class="card"><h3>${c[0]}</h3><span class="amt">${c[1]}</span><p>${c[2]}</p></div>`).join("")}</div>
+    ${r.notes.map(n=>`<p class="fine">${n}</p>`).join("")}
+    <p class="fine">Estimation indicative, selon les barèmes publics en vigueur et des moyennes de production. Elle ne vaut pas accord d'aide. Il reste toujours une part à votre charge, chiffrée au devis.</p>
+    ${r.level!=="X"||!sent?`<p class="qs" style="margin:0 0 8px"><b>${sent?"Pour aller plus vite (facultatif)":"Envoyer ma demande"}</b>${sent?" : envoyez une photo de votre dernière facture d'électricité"+((A.profil==="part"&&has("pv"))||A.profil==="pro"?" et de votre toit":"")+". Le conseiller pourra vous donner des chiffres précis dès le premier appel.":""}</p>
+    <a class="wa" href="${href}" target="_blank" rel="noopener" id="waBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.1Z"/></svg>
+      ${sent?"Envoyer mes photos sur WhatsApp":"Envoyer ma demande sur WhatsApp"}</a>`:""}
+    <div class="alt"><span>Ou appelez le <a class="num" href="tel:+33744797536">${PHONE_TXT}</a></span><button type="button" class="linkbtn" id="restart">Nouvelle simulation</button></div>`;
+  document.getElementById("restart").addEventListener("click",()=>{applyPreset(); sent=false; render();});
+}
+let tt; function toast(m){const t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500);}
+
+// Bandeau CEE : seulement tant que la bonification est valable
+if(!PRESET){ document.getElementById("eyebrow").textContent = ceeBonus ? "Chauffe-eau thermodynamique : prime CEE bonifiée jusqu'au 31/12/2026" : "Installateur RGE · Gironde, Landes et toute la France"; }
+
+render();
+})();
+</script>
+</body></html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="f818713a-b3cd-4482-a34f-56aeedcb4cd3" data-app-host="app.netlify.com" data-account-tier="free"></script>
