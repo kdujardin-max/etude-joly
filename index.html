@@ -63,14 +63,20 @@ Vos données servent uniquement à vous recontacter au sujet de votre demande. E
 <script>
 const SB_URL='https://rssujupuuocfsskgkvxf.supabase.co', SB_KEY='sb_publishable_gtzfTLpmpKUNaIStrf7_iA_ZgneTHBV';
 const qs=new URLSearchParams(location.search);
-const T=['pv','pac','pro','garantie'].includes(qs.get('t'))?qs.get('t'):'pv';
+// Offres : chaque lien ?t=… ouvre une page dédiée ; le lead est classé dans l'un des 4 tunnels du logiciel
+const MAP={pv:'pv',pac:'pac',pro:'pro',garantie:'garantie',cet:'pac',batterie:'pv',toiture:'pv',agri:'pro'};
+const OFFRE=MAP[qs.get('t')]?qs.get('t'):'pv', T=MAP[OFFRE];
 const TXT={
  pv:{h:'Réduisez votre facture d\'électricité avec le solaire',p:'Découvrez en 1 minute combien vous pourriez économiser avec des panneaux solaires sur votre toit.'},
  pac:{h:'Pompe à chaleur : chauffez-vous moins cher',p:'Vérifiez en 1 minute votre éligibilité aux aides et recevez une étude gratuite.'},
  pro:{h:'Solaire pour professionnels : produisez votre propre électricité',p:'Bâtiment, hangar, parking : une étude gratuite de rentabilité pour votre entreprise.'},
- garantie:{h:'Votre installateur solaire a disparu ? On reprend votre garantie',p:'Panne d\'onduleur, d\'optimiseurs ou de panneaux : nous reprenons le suivi de votre installation.'}
+ garantie:{h:'Votre installateur solaire a disparu ? On reprend votre garantie',p:'Panne d\'onduleur, d\'optimiseurs ou de panneaux : nous reprenons le suivi de votre installation.'},
+ cet:{h:'Chauffe-eau thermodynamique : prime CEE bonifiée jusqu\'au 31/12/2026',p:'Divisez par 3 le coût de votre eau chaude. Vérifiez vos aides en 1 minute.'},
+ batterie:{h:'Déjà des panneaux ? Stockez votre production avec une batterie',p:'Consommez votre électricité le soir au lieu de la revendre à bas prix. Étude gratuite.'},
+ toiture:{h:'Toiture à refaire ? Profitez-en pour passer au solaire',p:'Couverture et panneaux solaires en un seul chantier, par un installateur RGE.'},
+ agri:{h:'Hangar agricole photovoltaïque',p:'Un hangar neuf ou une toiture rénovée grâce au solaire. Étude gratuite pour exploitants agricoles.'}
 };
-document.getElementById('h1').textContent=TXT[T].h; document.getElementById('hp').textContent=TXT[T].p;
+document.getElementById('h1').textContent=TXT[OFFRE].h; document.getElementById('hp').textContent=TXT[OFFRE].p;
 
 // Questions par tunnel : [clé, question, options [valeur, libellé, sous-texte]]
 const Q={
@@ -97,9 +103,32 @@ const Q={
   ['probleme','Quel est le problème ?',[['onduleur','Onduleur en panne'],['optimiseurs','Optimiseurs / micro-onduleurs'],['panneaux','Panneaux / production faible'],['suivi','Pas de panne, je veux un suivi']]],
   ['installateur','Votre installateur',[['faillite','A fait faillite / disparu'],['injoignable','Ne répond plus'],['autre','Autre']]],
   ['annee','Année d\'installation',[['avant2018','Avant 2018'],['2018_2021','2018 à 2021'],['apres2021','Après 2021']]]
+ ],
+ cet:[
+  ['logement','Vous êtes…',[['proprietaire_maison','Propriétaire d\'une maison'],['proprietaire_autre','Propriétaire (autre bien)'],['locataire','Locataire']]],
+  ['eau_chaude','Votre eau chaude actuelle',[['cumulus','Cumulus électrique'],['chaudiere','Chaudière gaz / fioul'],['autre','Autre / je ne sais pas']]],
+  ['foyer','Personnes dans le foyer',[['1-2','1 à 2'],['3-4','3 à 4'],['5+','5 et plus']]],
+  ['delai','Quand souhaitez-vous l\'installer ?',[['3mois','Avant fin d\'année'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
+ ],
+ batterie:[
+  ['puissance','Puissance de vos panneaux',[['3','3 kWc ou moins'],['6','3 à 6 kWc'],['9','6 à 9 kWc'],['nsp','Je ne sais pas']]],
+  ['onduleur','Votre onduleur',[['central','Onduleur central'],['micro','Micro-onduleurs'],['nsp','Je ne sais pas']]],
+  ['revente','Vous revendez votre surplus ?',[['oui','Oui'],['non','Non'],['nsp','Je ne sais pas']]],
+  ['delai','Quand souhaitez-vous l\'installer ?',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
+ ],
+ toiture:[
+  ['logement','Vous êtes…',[['proprietaire_maison','Propriétaire d\'une maison'],['proprietaire_autre','Propriétaire (autre bien)'],['locataire','Locataire']]],
+  ['etat','État de votre toiture',[['fuite','Fuites / tuiles cassées'],['ancienne','Ancienne, à rénover'],['amiante','Fibro-ciment / amiante'],['bon','En bon état']]],
+  ['projet_toit','Votre projet',[['toit_pv','Toiture + panneaux solaires'],['toit','Toiture seule'],['nsp','Je ne sais pas encore']]],
+  ['delai','Quand souhaitez-vous réaliser le projet ?',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
+ ],
+ agri:[
+  ['batiment','Votre projet',[['hangar_neuf','Construire un hangar neuf'],['toiture','Rénover une toiture existante'],['amiante','Désamianter une toiture'],['nsp','Je me renseigne']]],
+  ['surface','Surface du bâtiment',[['300','Moins de 500 m²'],['800','500 à 1 000 m²'],['1500','Plus de 1 000 m²'],['nsp','Je ne sais pas']]],
+  ['delai','Échéance du projet',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
  ]
 };
-const steps=Q[T], A={};
+const steps=Q[OFFRE], A={};
 let i=0;
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -149,7 +178,7 @@ async function send(e){
   const src=(utm.gclid?'Google Ads':utm.fbclid?'Facebook':utm.ttclid?'TikTok':utm.utm_source||document.referrer.replace(/^https?:\/\/([^/]+).*/,'$1')||'Direct').slice(0,200);
   const row={tunnel:T,type_client:T==='pro'?'pro':'particulier',prenom:v('prenom')||null,nom:v('nom'),telephone:tel,email:v('email')||null,
     societe:v('societe')||null,adresse:v('adresse')||null,code_postal:cp,ville:v('ville')||null,
-    details:Object.assign({},A,{utm,page:location.pathname}),source:src,consentement:true};
+    details:Object.assign({},A,{offre:OFFRE,utm,page:location.pathname}),source:(OFFRE!==T?'['+OFFRE+'] ':'')+src,consentement:true};
   try{
     const r=await fetch(SB_URL+'/rest/v1/leads',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)});
     if(!r.ok) throw new Error(r.status);
