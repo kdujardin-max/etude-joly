@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre avis — Groupe Joly Rénovation</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a3d;--sun:#f5a623;--ink:#1b2733;--muted:#6b7a89;--line:#e3e8ee;--red:#d64545}
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#f4f6f9;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:16px 20px;text-align:center}header b{font-size:17px}header small{display:block;color:#9fc0d6;font-size:12px}
+.card{background:#fff;max-width:520px;margin:24px auto;border-radius:16px;box-shadow:0 10px 30px rgba(15,42,61,.1);padding:26px;text-align:center}
+h1{font-size:22px;margin:0 0 6px}p{color:var(--muted);margin:0 0 16px}
+.stars{display:flex;justify-content:center;gap:6px;margin:10px 0 18px}.stars button{font-size:42px;background:none;border:0;cursor:pointer;color:#d5dbe2;padding:0;line-height:1}.stars button.on{color:var(--sun)}
+textarea,input{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit;margin-bottom:10px}textarea{min-height:110px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--sun);color:var(--navy);font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;margin-top:8px}
+.btn.g{background:#fff;border:2px solid #4285f4;color:#1a56c4}.err{color:var(--red);font-weight:600;margin-top:8px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 24px}
+</style>
+</head>
+<body>
+<header><b>Groupe Joly Rénovation</b><small>Installateur RGE · QualiPV</small></header>
+<main class="card" id="app"></main>
+<footer>Votre réponse est transmise uniquement à Groupe Joly Rénovation pour améliorer son service.</footer>
+<script>
+const SB_URL='https://rssujupuuocfsskgkvxf.supabase.co', SB_KEY='sb_publishable_gtzfTLpmpKUNaIStrf7_iA_ZgneTHBV';
+const qs=new URLSearchParams(location.search);
+const ref=(qs.get('c')||'').slice(0,60), prenom=(qs.get('n')||'').slice(0,40);
+let google=qs.get('g')||'';
+try{ const u=new URL(google); if(u.protocol!=='https:'||!/(^|\.)(google\.[a-z.]+|g\.page|goo\.gl)$/i.test(u.hostname)) google=''; }catch(e){ google=''; }
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app'); let note=0;
+function step1(){
+  app.innerHTML=`<h1>${prenom?esc(prenom)+', comment':'Comment'} s'est passée votre installation ?</h1><p>Touchez une étoile pour noter votre expérience.</p>
+  <div class="stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} étoile${i>1?'s':''}" data-n="${i}">★</button>`).join('')}</div>
+  <textarea id="cm" maxlength="2000" placeholder="Un mot sur votre expérience (facultatif)"></textarea>
+  <button class="btn" id="go">Envoyer ma note</button><div class="err" id="er"></div>`;
+  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ note=+b.dataset.n; app.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',+x.dataset.n<=note)); });
+  document.getElementById('go').onclick=send;
+}
+async function send(){
+  const er=document.getElementById('er'); if(!note){ er.textContent='Choisissez une note de 1 à 5 étoiles.'; return; }
+  const b=document.getElementById('go'); b.disabled=true; b.textContent='Envoi…';
+  const commentaire=document.getElementById('cm').value.trim().slice(0,2000);
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/avis',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({client_ref:ref||null,nom:prenom||null,note,commentaire:commentaire||null})});
+    if(!r.ok) throw new Error(r.status);
+    if (commentaire) try{ await navigator.clipboard.writeText(commentaire); }catch(e){}
+    app.innerHTML = note>=4
+      ? `<h1>Merci beaucoup !</h1><p>Votre avis compte énormément pour une entreprise locale comme la nôtre.</p>${google?`<p>Pourriez-vous le publier aussi sur Google ? Cela prend 30 secondes${commentaire?' (votre texte est déjà copié, il suffit de le coller)':''}.</p><a class="btn g" href="${esc(google)}" target="_blank" rel="noopener">Publier mon avis sur Google</a>`:''}`
+      : `<h1>Merci pour votre retour</h1><p>Nous sommes désolés que tout n'ait pas été parfait. Un responsable va vous recontacter rapidement pour trouver une solution.</p>${google?`<p style="font-size:13px">Vous pouvez aussi laisser un avis public sur Google si vous le souhaitez.</p><a class="btn g" href="${esc(google)}" target="_blank" rel="noopener">Laisser un avis sur Google</a>`:''}`;
+  }catch(e){ b.disabled=false; b.textContent='Envoyer ma note'; er.textContent='L\'envoi n\'a pas fonctionné, réessayez dans un instant.'; }
+}
+step1();
+</script>
+</body>
+</html>
