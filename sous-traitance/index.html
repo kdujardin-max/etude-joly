@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chantiers en sous-traitance — Groupe Joly Rénovation</title>
+<meta name="description" content="Installateurs PV, PAC, couvreurs : chantiers disponibles en sous-traitance avec Groupe Joly Rénovation.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a3d;--sun:#f5a623;--ink:#1b2733;--muted:#6b7a89;--line:#e3e8ee;--red:#d64545}
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#f4f6f9;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}header b{font-size:17px}header small{display:block;color:#9fc0d6;font-size:12px}
+.hero{background:linear-gradient(135deg,var(--navy),#16384f);color:#fff;padding:26px 20px 30px;text-align:center}.hero h1{margin:0 0 8px;font-size:clamp(22px,5vw,30px)}.hero p{margin:0 auto;max-width:640px;color:#cfe0ee}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.bar select{padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.ann{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(15,42,61,.06)}
+.ann .h{background:linear-gradient(135deg,#4338ca,#0e7490);color:#fff;padding:14px}.ann .h small{font-size:11px;font-weight:800;letter-spacing:.4px;opacity:.9}.ann .h b{display:block;font-size:22px;margin-top:6px}
+.ann .b{padding:12px 14px}.res{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}.res span{color:var(--muted)}
+.tag{display:inline-block;background:#eef2f6;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700;margin:6px 4px 0 0}
+.btn{display:block;width:100%;padding:12px;border:0;border-radius:10px;background:var(--sun);color:var(--navy);font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
+.modal{position:fixed;inset:0;background:rgba(15,42,61,.55);display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:9}
+.box{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:22px}.box h2{margin:0 0 4px}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}input,textarea{width:100%;padding:11px;border:2px solid var(--line);border-radius:10px;font:inherit}textarea{min-height:90px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.err{color:var(--red);font-weight:600;margin-top:8px}.muted{color:var(--muted)}
+.cons{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:13px;color:var(--muted)}.cons input{width:18px;height:18px;margin-top:2px}
+.lock{background:#eef4ff;border:1px solid #c9ddf7;border-radius:12px;padding:12px;font-size:13px;margin-bottom:16px}
+@media(max-width:540px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><b>Groupe Joly Rénovation</b><small>Installateur RGE · QualiPV 500</small></div></header>
+<section class="hero"><h1>Chantiers disponibles en sous-traitance</h1><p>Installateurs photovoltaïques, chauffagistes PAC, couvreurs, électriciens : proposez vos services sur nos chantiers partout en France.</p></section>
+<div class="wrap">
+ <div class="lock">🔒 Annonces anonymes : l'identité et les coordonnées des clients ne sont transmises qu'à l'entreprise retenue.</div>
+ <div class="bar"><select id="fd"><option value="">Tous départements</option></select><select id="ft"><option value="">Tous types de travaux</option></select><span class="muted" id="cnt" style="align-self:center"></span></div>
+ <div class="grid" id="list"><div class="muted">Chargement des annonces…</div></div>
+</div>
+<div id="ov"></div>
+<script>
+const SB_URL='https://rssujupuuocfsskgkvxf.supabase.co', SB_KEY='sb_publishable_gtzfTLpmpKUNaIStrf7_iA_ZgneTHBV';
+const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(+n||0);
+let A=[];
+async function load(){
+  try{ const r=await fetch(SB_URL+'/rest/v1/st_annonces?select=id,created_at,ref,type_travaux,kwc,departement,ville,date_souhaitee,budget,complexite,qualifications,description&statut=eq.ouverte&order=created_at.desc',{headers:H});
+    if(!r.ok) throw 0; A=await r.json();
+    const deps=[...new Set(A.map(a=>a.departement).filter(Boolean))].sort(), ts=[...new Set(A.map(a=>a.type_travaux))].sort();
+    fd.innerHTML='<option value="">Tous départements</option>'+deps.map(d=>`<option>${esc(d)}</option>`).join(''); ft.innerHTML='<option value="">Tous types de travaux</option>'+ts.map(d=>`<option>${esc(d)}</option>`).join('');
+    draw();
+  }catch(e){ list.innerHTML='<div class="muted">Impossible de charger les annonces pour le moment.</div>'; }
+}
+function draw(){
+  const L=A.filter(a=>(!fd.value||a.departement===fd.value)&&(!ft.value||a.type_travaux===ft.value)); cnt.textContent=L.length+' annonce'+(L.length>1?'s':'');
+  list.innerHTML=L.length?L.map(a=>`<div class="ann"><div class="h"><small>ANNONCE ANONYME · ${esc(a.ref)}</small><b>${a.kwc?fmt(a.kwc)+' kWc · ':''}Dép. ${esc(a.departement||'')}</b><div style="font-size:13px;opacity:.9">${esc(a.type_travaux)}${a.ville?' · '+esc(a.ville):''}</div></div>
+   <div class="b"><div class="res"><span>Date souhaitée</span><b>${esc(a.date_souhaitee||'à convenir')}</b></div><div class="res"><span>Budget</span><b>${esc(a.budget||'à proposer')}</b></div><div class="res"><span>Complexité</span><b>${esc(a.complexite||'—')}</b></div>
+   ${a.qualifications?a.qualifications.split(',').map(q=>`<span class="tag">${esc(q.trim())}</span>`).join(''):''}${a.description?`<p style="font-size:13.5px;margin:10px 0 0">${esc(a.description)}</p>`:''}
+   <button class="btn" onclick="cand('${esc(a.id)}')">Proposer mes services</button></div></div>`).join(''):'<div class="muted">Aucune annonce ouverte pour ces critères. Revenez bientôt !</div>';
+}
+fd.onchange=draw; ft.onchange=draw;
+function cand(id){ const a=A.find(x=>x.id===id); if(!a) return;
+  ov.innerHTML=`<div class="modal" onclick="if(event.target===this)ov.innerHTML=''"><div class="box"><h2>Candidater — ${esc(a.ref)}</h2><div class="muted">${esc(a.type_travaux)} · Dép. ${esc(a.departement||'')}</div>
+   <label>Société *</label><input id="c_s" maxlength="120"><div class="row"><div><label>Contact</label><input id="c_c" maxlength="80"></div><div><label>Téléphone *</label><input id="c_t" type="tel" maxlength="20"></div></div>
+   <div class="row"><div><label>E-mail</label><input id="c_e" type="email" maxlength="120"></div><div><label>SIRET</label><input id="c_si" maxlength="17" inputmode="numeric"></div></div>
+   <label>Vos qualifications (RGE, QualiPV, QualiPAC…)</label><input id="c_q" maxlength="200"><label>Votre tarif</label><input id="c_ta" maxlength="80" placeholder="ex. 1 600 € HT"><label>Message</label><textarea id="c_m" maxlength="1500" placeholder="Disponibilités, équipe, références…"></textarea>
+   <label class="cons"><input type="checkbox" id="c_ok"> J'accepte que Groupe Joly Rénovation me recontacte au sujet de ce chantier.</label>
+   <button class="btn" id="c_go">Envoyer ma candidature</button><div class="err" id="c_er"></div></div></div>`;
+  c_go.onclick=async()=>{ const v=i=>document.getElementById(i).value.trim(), er=c_er; const tel=v('c_t').replace(/[^\d+]/g,''), si=v('c_si').replace(/\s/g,'');
+    if(!v('c_s')) return er.textContent='Indiquez le nom de votre société.'; if(tel.replace('+','').length<9) return er.textContent='Indiquez un téléphone valide.';
+    if(si&&!/^\d{14}$/.test(si)) return er.textContent='Le SIRET doit contenir 14 chiffres.'; if(!c_ok.checked) return er.textContent='Cochez la case pour être recontacté.';
+    c_go.disabled=true; c_go.textContent='Envoi…';
+    try{ const r=await fetch(SB_URL+'/rest/v1/st_candidatures',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({annonce_id:a.id,societe:v('c_s'),contact:v('c_c')||null,telephone:tel,email:v('c_e')||null,siret:si||null,qualifications:v('c_q')||null,tarif:v('c_ta')||null,message:v('c_m')||null,consentement:true})});
+      if(!r.ok) throw 0; ov.querySelector('.box').innerHTML='<h2>Merci !</h2><p>Votre candidature est bien reçue. Nous revenons vers vous rapidement.</p><button class="btn" onclick="ov.innerHTML=\'\'">Fermer</button>';
+    }catch(e){ c_go.disabled=false; c_go.textContent='Envoyer ma candidature'; er.textContent='L\'envoi n\'a pas fonctionné, réessayez.'; } };
+}
+load();
+</script>
+</body>
+</html>
