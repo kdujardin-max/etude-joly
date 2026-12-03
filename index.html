@@ -1,198 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Étude gratuite — Groupe Joly Rénovation</title>
-<meta name="description" content="Étude gratuite et sans engagement : panneaux solaires, pompe à chaleur, solaire professionnel. Installateur RGE QualiPV.">
-<meta name="robots" content="index,follow">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<!-- GOOGLE ADS : remplacez AW-XXXXXXXXXX et LABEL par vos identifiants de conversion (Google Ads > Objectifs > Conversions) -->
-<script>
-window.GADS_ID = '';          // ex. 'AW-123456789'
-window.GADS_LABEL = '';       // ex. 'AbCdEfGhIj'
-if (window.GADS_ID) {
-  var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GADS_ID; document.head.appendChild(s);
-  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)}; gtag('js',new Date()); gtag('config',GADS_ID);
-}
-</script>
-<style>
-:root{--navy:#0f2a3d;--sun:#f5a623;--sun2:#e8901a;--green:#1f9d6b;--bg:#f4f6f9;--ink:#1b2733;--muted:#6b7a89;--line:#e3e8ee;--red:#d64545}
-*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
-header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-header b{font-size:17px}header small{color:#9fc0d6;display:block;font-size:12px}
-header a{color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.1);padding:8px 12px;border-radius:9px;white-space:nowrap}
-.hero{background:linear-gradient(135deg,var(--navy),#16384f);color:#fff;padding:26px 20px 70px;text-align:center}
-.hero h1{margin:0 auto 8px;font-size:clamp(22px,5vw,32px);max-width:720px;line-height:1.2}
-.hero p{margin:0 auto;color:#cfe0ee;max-width:620px}
-.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.badges span{background:rgba(255,255,255,.12);border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600}
-.card{background:#fff;max-width:620px;margin:-50px auto 30px;border-radius:16px;box-shadow:0 10px 30px rgba(15,42,61,.12);padding:24px}
-.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
-h2{font-size:20px;margin:0 0 14px}
-.opts{display:grid;gap:10px}.opts.two{grid-template-columns:1fr 1fr}
-.opt{border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;font-weight:700;background:#fff;text-align:left;font-size:15px;color:var(--ink)}
-.opt:hover{border-color:var(--sun)}.opt small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
-label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
-input[type=text],input[type=tel],input[type=email]{width:100%;padding:13px;border:2px solid var(--line);border-radius:10px;font:inherit}
-input:focus{outline:none;border-color:var(--sun)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;background:var(--sun);color:var(--navy);font-weight:800;font-size:17px;cursor:pointer}
-.btn:hover{background:var(--sun2)}.btn:disabled{opacity:.6}
-.back{background:none;border:0;color:var(--muted);margin-top:10px;cursor:pointer;font:inherit}
-.cons{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:14px;font-weight:500}
-.cons input{margin-top:3px;width:18px;height:18px;flex-shrink:0}
-.err{color:var(--red);font-size:14px;margin-top:10px;font-weight:600}
-.ok{text-align:center}.ok .ic{font-size:48px}
-.why{max-width:620px;margin:0 auto 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
-.why div{background:#fff;border-radius:12px;padding:14px;text-align:center;font-size:13px;color:var(--muted)}.why b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
-footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 30px;max-width:720px;margin:0 auto}
-.hp{position:absolute;left:-9999px}
-@media(max-width:540px){.opts.two,.row,.why{grid-template-columns:1fr}.card{margin:-50px 12px 24px;padding:18px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3f">
+  <title>Étude énergétique gratuite | Groupe Joly Rénovation</title>
+  <meta name="description" content="Estimez gratuitement le potentiel solaire, vos économies de chauffage et les aides possibles à partir de votre adresse et de vos consommations.">
+  <meta name="robots" content="index,follow">
+  <link rel="preconnect" href="https://api-adresse.data.gouv.fr">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--navy:#102b3f;--navy2:#183e55;--gold:#f3ad3d;--gold-dark:#8a5100;--ink:#172a38;--muted:#60717d;--bg:#f4f7f8;--line:#dce5e8;--white:#fff;--green:#16734b;--red:#b42318;--radius:18px;--shadow:0 20px 60px rgba(13,40,58,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e89a20;outline-offset:3px}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+    .top{background:var(--navy);color:white}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:21px}.brand strong{font:800 17px Manrope,sans-serif;display:block}.brand small{display:block;color:#b9cad3;font-size:12px}.phone{display:inline-flex;align-items:center;gap:8px;color:white;text-decoration:none;border:1px solid #486174;border-radius:999px;padding:10px 15px;font-weight:700;white-space:nowrap}
+    .hero{background:radial-gradient(ellipse at 85% 20%,#2b5366 0,transparent 35%),linear-gradient(125deg,var(--navy),#183b50);color:white;padding:64px 0 94px}.hero-grid{display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:44px}.eyebrow{display:inline-block;color:#ffe0a6;background:#ffffff14;border:1px solid #ffffff2a;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;letter-spacing:.02em}.hero h1{font:800 clamp(38px,5vw,62px)/1.04 Manrope,sans-serif;letter-spacing:-.045em;margin:19px 0 18px;max-width:720px}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#d7e3e8;font-size:18px;max-width:590px;margin:0 0 22px}.tick-list{display:grid;gap:9px;padding:0;list-style:none;color:#edf4f6}.tick-list li:before{content:'✓';color:var(--gold);font-weight:900;margin-right:10px}.hero-note{border-left:3px solid var(--gold);padding:10px 14px;color:#d7e3e8;font-size:13px;margin-top:24px;max-width:550px}
+    .form-card{background:var(--white);color:var(--ink);border:1px solid #e8edef;border-radius:22px;box-shadow:0 24px 70px #071a2a55;overflow:visible}.form-head{padding:21px 24px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.form-head strong{font:800 20px Manrope,sans-serif}.form-head span{font-size:12px;color:var(--muted)}.form-body{padding:22px 24px 24px}.progress{height:5px;background:#edf1f2}.progress i{height:100%;display:block;width:0;background:var(--gold);transition:width .25s}.step-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-dark);font-weight:800;margin-bottom:6px}.step-title{font:800 24px/1.2 Manrope,sans-serif;margin:0 0 7px}.step-help{color:var(--muted);font-size:14px;margin:0 0 17px}.field{margin:14px 0;position:relative}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.field input,.field select{width:100%;min-height:48px;border:1px solid #cbd6da;border-radius:11px;background:white;padding:11px 13px;color:var(--ink)}.field input::placeholder{color:#95a3aa}.field-hint{font-size:12px;color:var(--muted);margin:5px 0 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.suggestions{position:absolute;z-index:5;top:100%;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);overflow:hidden}.suggestions button{display:block;width:100%;border:0;background:#fff;text-align:left;padding:11px 13px;color:var(--ink)}.suggestions button:hover{background:#f1f6f7}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;color:var(--ink);min-height:51px;font-weight:700}.choice:hover,.choice[aria-pressed=true]{border-color:#d28a16;background:#fff8e9}.nav-buttons{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:19px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800}.btn-primary{background:var(--gold);color:#182a36}.btn-primary:hover{background:#e8a12c}.btn-quiet{background:transparent;color:var(--muted);padding-inline:7px}.btn:disabled{opacity:.55;cursor:wait}.error{min-height:20px;color:var(--red);font-weight:600;font-size:13px;margin-top:8px}.consent{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:12px}.consent input{margin-top:4px;flex:none;width:17px;height:17px;accent-color:#16734b}.consent a{color:var(--navy)}.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+    .section{padding:64px 0}.section h2{font:800 clamp(28px,3vw,40px)/1.12 Manrope,sans-serif;letter-spacing:-.03em;margin:0 0 10px}.lead{color:var(--muted);max-width:690px;margin:0 0 25px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.feature-icon{font-size:24px}.feature h3{font:800 18px Manrope,sans-serif;margin:8px 0 5px}.feature p{color:var(--muted);font-size:14px;margin:0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step-card{border-top:3px solid var(--gold);padding:15px 3px}.step-card b{display:block;font:800 17px Manrope,sans-serif}.step-card p{color:var(--muted);font-size:14px;margin:5px 0}.faq{max-width:850px}.faq details{background:white;border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:9px 0}.faq summary{font-weight:700;cursor:pointer}.faq details p{color:var(--muted);margin-bottom:0;font-size:14px}.result-box{border-radius:14px;padding:14px;margin:0 0 12px;background:#eef7f1;border:1px solid #cce6d5}.result-box.warning{background:#fff7e8;border-color:#f4d99e}.result-box h3{font:800 17px Manrope,sans-serif;margin:0 0 5px}.result-box p{font-size:13px;margin:0;color:#43535c}.result-metric{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}.result-metric:last-child{border:0}.result-metric b{font:800 18px Manrope,sans-serif;text-align:right}.fine{font-size:11px;color:var(--muted);line-height:1.45}.success{text-align:center;padding:15px 0}.success .check{font-size:48px}.success h2{font:800 24px Manrope,sans-serif}.footer{background:var(--navy);color:#c4d2d9;padding:27px 0;font-size:12px}.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 25px}.footer a{color:white}.sticky-call{display:none}
+    @media(max-width:850px){.hero{padding:44px 0 60px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero h1{max-width:750px}.form-card{max-width:650px;margin:auto}.steps{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.wrap{width:min(100% - 24px,1160px)}.nav{min-height:66px}.phone{font-size:13px;padding:9px 10px}.brand strong{font-size:14px}.brand small{font-size:10px}.brand-mark{width:36px;height:36px}.hero{padding:35px 0 48px}.hero h1{font-size:clamp(36px,11vw,49px)}.hero p{font-size:16px}.form-head{padding:17px 17px 13px}.form-body{padding:18px 17px}.step-title{font-size:22px}.grid2,.choices{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.section{padding:45px 0}.sticky-call{display:block;position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);text-align:center}.sticky-call a{display:block;background:var(--navy);color:white;text-decoration:none;border-radius:11px;padding:12px;font-weight:800}.footer{padding-bottom:86px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
 </head>
 <body>
-<header><div><b>Groupe Joly Rénovation</b><small>Installateur RGE · QualiPV</small></div><a href="tel:+33744797536">📞 07 44 79 75 36</a></header>
-<section class="hero"><h1 id="h1"></h1><p id="hp"></p>
-<div class="badges"><span>✓ Étude gratuite</span><span>✓ Sans engagement</span><span>✓ Réponse sous 24 h</span></div></section>
-<main class="card" id="app"></main>
-<section class="why"><div><b>RGE & QualiPV</b>Installateur certifié, éligible aux aides</div><div><b>Toute la France</b>Étude et pose par nos équipes</div><div><b>Clé en main</b>Démarches, raccordement, suivi</div></section>
-<footer>Groupe Joly Rénovation · SIRET 952 381 622 00044 · 8 rue de la Source, Draguignan · <a href="https://groupejolyrenovation.fr">groupejolyrenovation.fr</a><br>
-Vos données servent uniquement à vous recontacter au sujet de votre demande. Elles ne sont ni vendues ni cédées. Vous pouvez demander leur suppression à tout moment en écrivant à k.dujardin@joly-renovation.com.</footer>
-
+  <header class="top"><div class="wrap nav"><a class="brand" href="/" aria-label="Groupe Joly Rénovation, accueil"><span class="brand-mark" aria-hidden="true">J</span><span><strong>GROUPE JOLY</strong><small>RÉNOVATION ÉNERGÉTIQUE</small></span></a><a class="phone" href="tel:+33744797536">☎ <span>07 44 79 75 36</span></a></div></header>
+  <main>
+    <section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">Étude gratuite · Sans engagement</span><h1>Votre projet énergie, <em>chiffré selon votre logement.</em></h1><p>Indiquez votre adresse et vos consommations. Obtenez une première estimation du solaire, du chauffage et des aides possibles.</p><ul class="tick-list"><li>Adresse reconnue automatiquement</li><li>Estimations expliquées, sans promesse de montant garanti</li><li>Un conseiller vérifie votre dossier avant tout devis</li></ul><div class="hero-note">Les estimations en ligne ne remplacent ni un diagnostic technique, ni la validation officielle de vos aides.</div></div>
+      <section class="form-card" aria-label="Simulateur d'étude énergétique"><div class="form-head"><strong id="formHeading">Votre étude en ligne</strong><span id="stepText">Étape 1 sur 5</span></div><div class="progress" aria-hidden="true"><i id="progress"></i></div><div class="form-body" id="formBody" aria-live="polite"></div></section>
+    </div></section>
+    <section class="section"><div class="wrap"><h2>Une première étude utile, avant le rendez-vous</h2><p class="lead">Le simulateur organise vos informations et donne des ordres de grandeur. Les données techniques et les barèmes d'aides sont ensuite vérifiés avec vous.</p><div class="feature-grid"><article class="feature"><span class="feature-icon" aria-hidden="true">⌂</span><h3>Votre adresse</h3><p>La saisie assistée utilise la Base Adresse Nationale pour retrouver le code postal et la commune. L'adresse n'est pas transmise avant votre demande.</p></article><article class="feature"><span class="feature-icon" aria-hidden="true">⚡</span><h3>Vos consommations</h3><p>Électricité et chauffage séparés : saisissez vos kWh ou dépenses annuelles pour obtenir une estimation adaptée à votre profil.</p></article><article class="feature"><span class="feature-icon" aria-hidden="true">€</span><h3>Aides à vérifier</h3><p>Les aides dépendent notamment du revenu fiscal, du logement, de l'équipement et des règles en vigueur à la date des travaux.</p></article></div></div></section>
+    <section class="section" style="background:#fff"><div class="wrap"><h2>Comment ça marche ?</h2><p class="lead">Vous gardez la main à chaque étape.</p><div class="steps"><div class="step-card"><b>1. Adresse et logement</b><p>Nous situons votre projet et identifions votre situation.</p></div><div class="step-card"><b>2. Consommations</b><p>Indiquez l'énergie utilisée et vos dépenses ou relevés.</p></div><div class="step-card"><b>3. Première estimation</b><p>Consultez les économies potentielles et les aides à vérifier.</p></div><div class="step-card"><b>4. Validation humaine</b><p>Un conseiller peut reprendre les hypothèses avec vous.</p></div></div></div></section>
+    <section class="section faq"><div class="wrap"><h2>Questions fréquentes</h2><details><summary>Le calcul des aides est-il garanti ?</summary><p>Non. Il s'agit d'une pré-estimation. L'éligibilité et le montant dépendent des revenus fiscaux, du statut du logement, des caractéristiques des travaux, de l'artisan, des règles en vigueur et de la validation des organismes concernés. Ne signez pas de devis en vous fondant uniquement sur cette estimation.</p></details><details><summary>Pouvez-vous lire mes factures automatiquement ?</summary><p>Non : pour protéger vos données, cette version ne demande pas le dépôt de facture ni l'accès à un compte fournisseur. Vous saisissez vous-même les chiffres annuels figurant sur vos factures.</p></details><details><summary>La recherche d'adresse donne-t-elle la consommation du logement ?</summary><p>Non. Elle complète uniquement l'adresse et le code postal. Les consommations, le type de chauffage et les caractéristiques du logement doivent être saisis ou confirmés par vous.</p></details><details><summary>Que deviennent mes coordonnées ?</summary><p>Si vous choisissez d'envoyer votre demande, vos coordonnées et réponses sont transmises à Groupe Joly Rénovation pour traiter cette demande. Elles ne sont pas nécessaires pour consulter l'estimation locale.</p></details></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>Groupe Joly Rénovation · SIRET 952 381 622 00044 · 8 rue de la Source, Draguignan</span><span><a href="https://groupejolyrenovation.fr">groupejolyrenovation.fr</a> · <a href="mailto:k.dujardin@joly-renovation.com">Nous contacter</a></span><span>Les aides affichées sont indicatives et doivent être confirmées.</span></div></footer>
+  <div class="sticky-call"><a href="tel:+33744797536">Appeler le 07 44 79 75 36</a></div>
 <script>
-const SB_URL='https://rssujupuuocfsskgkvxf.supabase.co', SB_KEY='sb_publishable_gtzfTLpmpKUNaIStrf7_iA_ZgneTHBV';
-const qs=new URLSearchParams(location.search);
-// Offres : chaque lien ?t=… ouvre une page dédiée ; le lead est classé dans l'un des 4 tunnels du logiciel
-const MAP={pv:'pv',pac:'pac',pro:'pro',garantie:'garantie',cet:'pac',batterie:'pv',toiture:'pv',agri:'pro'};
-const OFFRE=MAP[qs.get('t')]?qs.get('t'):'pv', T=MAP[OFFRE];
-const TXT={
- pv:{h:'Réduisez votre facture d\'électricité avec le solaire',p:'Découvrez en 1 minute combien vous pourriez économiser avec des panneaux solaires sur votre toit.'},
- pac:{h:'Pompe à chaleur : chauffez-vous moins cher',p:'Vérifiez en 1 minute votre éligibilité aux aides et recevez une étude gratuite.'},
- pro:{h:'Solaire pour professionnels : produisez votre propre électricité',p:'Bâtiment, hangar, parking : une étude gratuite de rentabilité pour votre entreprise.'},
- garantie:{h:'Votre installateur solaire a disparu ? On reprend votre garantie',p:'Panne d\'onduleur, d\'optimiseurs ou de panneaux : nous reprenons le suivi de votre installation.'},
- cet:{h:'Chauffe-eau thermodynamique : prime CEE bonifiée jusqu\'au 31/12/2026',p:'Divisez par 3 le coût de votre eau chaude. Vérifiez vos aides en 1 minute.'},
- batterie:{h:'Déjà des panneaux ? Stockez votre production avec une batterie',p:'Consommez votre électricité le soir au lieu de la revendre à bas prix. Étude gratuite.'},
- toiture:{h:'Toiture à refaire ? Profitez-en pour passer au solaire',p:'Couverture et panneaux solaires en un seul chantier, par un installateur RGE.'},
- agri:{h:'Hangar agricole photovoltaïque',p:'Un hangar neuf ou une toiture rénovée grâce au solaire. Étude gratuite pour exploitants agricoles.'}
-};
-document.getElementById('h1').textContent=TXT[OFFRE].h; document.getElementById('hp').textContent=TXT[OFFRE].p;
-
-// Questions par tunnel : [clé, question, options [valeur, libellé, sous-texte]]
-const Q={
- pv:[
-  ['logement','Vous êtes…',[['proprietaire_maison','Propriétaire d\'une maison'],['proprietaire_autre','Propriétaire (autre bien)'],['locataire','Locataire']]],
-  ['facture','Votre facture d\'électricité par mois ?',[['60','Moins de 80 €'],['110','80 à 150 €'],['200','150 à 250 €'],['300','Plus de 250 €']]],
-  ['toiture','Votre toiture',[['tuiles','Tuiles'],['ardoise','Ardoise'],['bac_acier','Bac acier / tôle'],['autre','Autre / je ne sais pas']]],
-  ['delai','Quand souhaitez-vous réaliser le projet ?',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
- ],
- pac:[
-  ['logement','Vous êtes…',[['proprietaire_maison','Propriétaire d\'une maison'],['proprietaire_autre','Propriétaire (autre bien)'],['locataire','Locataire']]],
-  ['chauffage','Votre chauffage actuel',[['fioul','Fioul'],['gaz','Gaz'],['electrique','Électrique (radiateurs)'],['bois','Bois / autre']]],
-  ['surface','Surface chauffée',[['80','Moins de 100 m²'],['125','100 à 150 m²'],['175','150 à 200 m²'],['220','Plus de 200 m²']]],
-  ['revenus','Personnes dans le foyer et revenus (pour les aides)',[['tres_modestes','Revenus très modestes'],['modestes','Revenus modestes'],['intermediaires','Revenus intermédiaires'],['superieurs','Revenus supérieurs'],['nsp','Je ne sais pas']]],
-  ['delai','Quand souhaitez-vous réaliser le projet ?',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
- ],
- pro:[
-  ['batiment','Type de bâtiment',[['hangar','Hangar / bâtiment agricole'],['entrepot','Entrepôt / atelier'],['bureaux','Bureaux / commerce'],['parking','Parking (ombrières)']]],
-  ['surface','Surface de toiture disponible',[['200','Moins de 300 m²'],['600','300 à 1 000 m²'],['1500','Plus de 1 000 m²'],['nsp','Je ne sais pas']]],
-  ['facture','Facture d\'électricité annuelle',[['3000','Moins de 5 000 €'],['12000','5 000 à 20 000 €'],['40000','Plus de 20 000 €'],['nsp','Je ne sais pas']]],
-  ['delai','Échéance du projet',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
- ],
- garantie:[
-  ['probleme','Quel est le problème ?',[['onduleur','Onduleur en panne'],['optimiseurs','Optimiseurs / micro-onduleurs'],['panneaux','Panneaux / production faible'],['suivi','Pas de panne, je veux un suivi']]],
-  ['installateur','Votre installateur',[['faillite','A fait faillite / disparu'],['injoignable','Ne répond plus'],['autre','Autre']]],
-  ['annee','Année d\'installation',[['avant2018','Avant 2018'],['2018_2021','2018 à 2021'],['apres2021','Après 2021']]]
- ],
- cet:[
-  ['logement','Vous êtes…',[['proprietaire_maison','Propriétaire d\'une maison'],['proprietaire_autre','Propriétaire (autre bien)'],['locataire','Locataire']]],
-  ['eau_chaude','Votre eau chaude actuelle',[['cumulus','Cumulus électrique'],['chaudiere','Chaudière gaz / fioul'],['autre','Autre / je ne sais pas']]],
-  ['foyer','Personnes dans le foyer',[['1-2','1 à 2'],['3-4','3 à 4'],['5+','5 et plus']]],
-  ['delai','Quand souhaitez-vous l\'installer ?',[['3mois','Avant fin d\'année'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
- ],
- batterie:[
-  ['puissance','Puissance de vos panneaux',[['3','3 kWc ou moins'],['6','3 à 6 kWc'],['9','6 à 9 kWc'],['nsp','Je ne sais pas']]],
-  ['onduleur','Votre onduleur',[['central','Onduleur central'],['micro','Micro-onduleurs'],['nsp','Je ne sais pas']]],
-  ['revente','Vous revendez votre surplus ?',[['oui','Oui'],['non','Non'],['nsp','Je ne sais pas']]],
-  ['delai','Quand souhaitez-vous l\'installer ?',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
- ],
- toiture:[
-  ['logement','Vous êtes…',[['proprietaire_maison','Propriétaire d\'une maison'],['proprietaire_autre','Propriétaire (autre bien)'],['locataire','Locataire']]],
-  ['etat','État de votre toiture',[['fuite','Fuites / tuiles cassées'],['ancienne','Ancienne, à rénover'],['amiante','Fibro-ciment / amiante'],['bon','En bon état']]],
-  ['projet_toit','Votre projet',[['toit_pv','Toiture + panneaux solaires'],['toit','Toiture seule'],['nsp','Je ne sais pas encore']]],
-  ['delai','Quand souhaitez-vous réaliser le projet ?',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
- ],
- agri:[
-  ['batiment','Votre projet',[['hangar_neuf','Construire un hangar neuf'],['toiture','Rénover une toiture existante'],['amiante','Désamianter une toiture'],['nsp','Je me renseigne']]],
-  ['surface','Surface du bâtiment',[['300','Moins de 500 m²'],['800','500 à 1 000 m²'],['1500','Plus de 1 000 m²'],['nsp','Je ne sais pas']]],
-  ['delai','Échéance du projet',[['3mois','Dans les 3 mois'],['6mois','Dans les 6 mois'],['info','Je me renseigne']]]
- ]
-};
-const steps=Q[OFFRE], A={};
-let i=0;
-const app=document.getElementById('app');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function bar(){const n=steps.length+1;return `<div class="bar"><i style="width:${Math.round(100*i/n)+8}%"></i></div>`}
-function render(){
-  if(i<steps.length){
-    const [k,q,opts]=steps[i];
-    app.innerHTML=bar()+`<h2>${esc(q)}</h2><div class="opts ${opts.length===4?'two':''}">`+
-      opts.map(o=>`<button class="opt" data-v="${esc(o[0])}">${esc(o[1])}</button>`).join('')+`</div>`+
-      (i?`<button class="back" id="bk">← Retour</button>`:'');
-    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{A[k]=b.dataset.v; if(k==='logement'&&b.dataset.v==='locataire'){A._locataire=true} i++; render()});
-    const bk=document.getElementById('bk'); if(bk) bk.onclick=()=>{i--;render()};
-    return;
+(() => {
+  'use strict';
+  const SB_URL='https://rssujupuuocfsskgkvxf.supabase.co';
+  const SB_KEY='sb_publishable_gtzfTLpmpKUNaIStrf7_iA_ZgneTHBV';
+  const qs=new URLSearchParams(location.search);
+  const offerMap={pv:'pv',pac:'pac',pro:'pro',garantie:'garantie',cet:'pac',batterie:'pv',toiture:'pv',agri:'pro'};
+  const offer=offerMap[qs.get('t')]?qs.get('t'):'pv';
+  const state={offer,address:'',postcode:'',city:'',lat:null,lon:null,home:'maison',owner:'occupant',age:'plus15',heating:'gaz',annualSpend:'',electricKwh:'',occupants:'2',income:'',mainProject:offer==='pac'?'pac':'pv',name:'',phone:'',email:'',consent:false};
+  const body=document.getElementById('formBody'), progress=document.getElementById('progress'), stepText=document.getElementById('stepText');
+  const steps=['Adresse et logement','Énergies et consommations','Situation du foyer','Vos coordonnées','Votre estimation'];
+  let step=0, addressTimer, selectedAddress=false, suggestions=[];
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const euro=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Math.max(0,n))+' €';
+  const input=(label,name,opts={})=>`<div class="field"><label for="${name}">${label}${opts.required?' *':''}</label><input id="${name}" name="${name}" type="${opts.type||'text'}" ${opts.inputmode?`inputmode="${opts.inputmode}"`:''} ${opts.autocomplete?`autocomplete="${opts.autocomplete}"`:''} ${opts.max?`maxlength="${opts.max}"`:''} value="${esc(state[name])}" ${opts.placeholder?`placeholder="${opts.placeholder}"`:''} ${opts.required?'required':''}>${opts.hint?`<p class="field-hint">${opts.hint}</p>`:''}</div>`;
+  function progressUI(){progress.style.width=((step+1)/steps.length*100)+'%';stepText.textContent=`Étape ${Math.min(step+1,steps.length)} sur ${steps.length}`;}
+  function nav(back=true,next='Continuer'){return `<div class="nav-buttons">${back?'<button type="button" class="btn btn-quiet" id="back">← Retour</button>':'<span></span>'}<button type="button" class="btn btn-primary" id="next">${next}</button></div><div class="error" id="error" role="alert"></div>`;}
+  function bindNav(validate){const b=document.getElementById('back');if(b)b.onclick=()=>{step=Math.max(0,step-1);render()};const n=document.getElementById('next');if(n)n.onclick=()=>{const msg=validate();if(msg){document.getElementById('error').textContent=msg;return}step++;render()};}
+  function render(){progressUI();
+    if(step===0){body.innerHTML=`<div class="step-kicker">Étape 1 · Localisation</div><h2 class="step-title">Où se trouve le logement ?</h2><p class="step-help">Saisissez l'adresse et choisissez une suggestion pour compléter la commune et le code postal.</p>${input('Adresse du projet','address',{autocomplete:'street-address',placeholder:'Ex. 12 rue des Lilas, Draguignan',required:true})}<div class="suggestions" id="suggestions" hidden></div><div class="grid2">${input('Code postal','postcode',{inputmode:'numeric',autocomplete:'postal-code',max:5,placeholder:'83300',required:true})}${input('Commune','city',{autocomplete:'address-level2',placeholder:'Draguignan'})}</div><div class="field"><label for="home">Type de logement</label><select id="home"><option value="maison" ${state.home==='maison'?'selected':''}>Maison</option><option value="appartement" ${state.home==='appartement'?'selected':''}>Appartement</option></select></div>${nav(false)}`;
+      const address=document.getElementById('address');address.addEventListener('input',()=>{selectedAddress=false;clearTimeout(addressTimer);const q=address.value.trim();if(q.length<4){document.getElementById('suggestions').hidden=true;return}addressTimer=setTimeout(()=>lookup(q),250)});
+      document.getElementById('postcode').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,5);state.postcode=e.target.value};
+      document.getElementById('home').onchange=e=>state.home=e.target.value;
+      bindNav(()=>{state.address=address.value.trim();state.postcode=document.getElementById('postcode').value.trim();state.city=document.getElementById('city').value.trim();if(!state.address)return 'Indiquez l’adresse du logement.';if(!/^\d{5}$/.test(state.postcode))return 'Indiquez un code postal français à 5 chiffres.';return ''});return;
+    }
+    if(step===1){const heatOptions=[['elec','Électricité'],['gaz','Gaz naturel'],['fioul','Fioul'],['bois','Bois / granulés'],['propane','Propane'],['autre','Autre / je ne sais pas']];body.innerHTML=`<div class="step-kicker">Étape 2 · Énergies</div><h2 class="step-title">Que consomme votre logement ?</h2><p class="step-help">Les factures annuelles sont les plus utiles. Une valeur approximative suffit pour cette première estimation.</p><div class="field"><label for="heating">Chauffage principal</label><select id="heating">${heatOptions.map(([v,l])=>`<option value="${v}" ${state.heating===v?'selected':''}>${l}</option>`).join('')}</select></div>${input('Budget annuel de chauffage','annualSpend',{type:'number',inputmode:'decimal',placeholder:'Ex. 1 800',hint:'En euros par an, hors eau chaude si vous la connaissez séparément.'})}${input('Consommation électrique annuelle','electricKwh',{type:'number',inputmode:'decimal',placeholder:'Ex. 5 500',hint:'En kWh par an, depuis votre facture d’électricité. Laissez vide si vous ne l’avez pas.'})}<p class="field-hint">Si votre chauffage est électrique, indiquez la dépense totale dans le budget chauffage et la consommation dans le champ électricité.</p>${nav()}`;
+      document.getElementById('heating').onchange=e=>state.heating=e.target.value;
+      ['annualSpend','electricKwh'].forEach(id=>document.getElementById(id).oninput=e=>state[id]=e.target.value);
+      bindNav(()=>{state.annualSpend=document.getElementById('annualSpend').value.trim();state.electricKwh=document.getElementById('electricKwh').value.trim();if(state.annualSpend&&(+state.annualSpend<0||+state.annualSpend>100000))return 'Vérifiez le budget annuel saisi.';if(state.electricKwh&&(+state.electricKwh<0||+state.electricKwh>200000))return 'Vérifiez la consommation électrique saisie.';if(!state.annualSpend&&!state.electricKwh)return 'Renseignez au moins une consommation ou une dépense annuelle.';return ''});return;
+    }
+    if(step===2){body.innerHTML=`<div class="step-kicker">Étape 3 · Logement et foyer</div><h2 class="step-title">Quelques détails pour les aides</h2><p class="step-help">Ces réponses servent à déterminer les dispositifs à faire vérifier. Votre revenu fiscal n’est pas obligatoire.</p><div class="field"><label for="owner">Votre situation</label><select id="owner"><option value="occupant" ${state.owner==='occupant'?'selected':''}>Propriétaire occupant</option><option value="bailleur" ${state.owner==='bailleur'?'selected':''}>Propriétaire bailleur</option><option value="locataire" ${state.owner==='locataire'?'selected':''}>Locataire</option></select></div><div class="field"><label for="age">Âge du logement</label><select id="age"><option value="plus15" ${state.age==='plus15'?'selected':''}>Plus de 15 ans</option><option value="moins15" ${state.age==='moins15'?'selected':''}>15 ans ou moins</option><option value="inconnu" ${state.age==='inconnu'?'selected':''}>Je ne sais pas</option></select></div><div class="field"><label for="project">Projet à étudier en priorité</label><select id="project"><option value="pv" ${state.mainProject==='pv'?'selected':''}>Panneaux solaires</option><option value="pac" ${state.mainProject==='pac'?'selected':''}>Pompe à chaleur air/eau</option><option value="cet" ${state.mainProject==='cet'?'selected':''}>Chauffe-eau thermodynamique</option><option value="toiture" ${state.mainProject==='toiture'?'selected':''}>Toiture et rénovation</option></select></div><div class="grid2"><div class="field"><label for="occupants">Personnes dans le foyer</label><select id="occupants">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${state.occupants===String(n)?'selected':''}>${n===6?'6 ou plus':n}</option>`).join('')}</select></div><div class="field"><label for="income">Revenu fiscal de référence annuel</label><input id="income" type="number" inputmode="numeric" min="0" placeholder="Facultatif" value="${esc(state.income)}"><p class="field-hint">Montant total du foyer, avis d’imposition.</p></div></div>${nav()}`;
+      ['owner','age','project','occupants'].forEach(id=>document.getElementById(id).onchange=e=>{const key=id==='project'?'mainProject':id;state[key]=e.target.value});document.getElementById('income').oninput=e=>state.income=e.target.value;
+      bindNav(()=>{state.income=document.getElementById('income').value.trim();if(state.income&&(+state.income<0||+state.income>10000000))return 'Vérifiez le revenu fiscal indiqué.';step++;return ''});return;
+    }
+    if(step===3){body.innerHTML=`<div class="step-kicker">Étape 4 · Envoi de votre demande</div><h2 class="step-title">Recevoir une étude personnalisée</h2><p class="step-help">L’estimation s’affichera avant l’envoi. Vos coordonnées ne sont transmises que si vous validez cette demande.</p>${input('Prénom et nom','name',{autocomplete:'name',placeholder:'Votre nom',required:true})}${input('Téléphone','phone',{type:'tel',inputmode:'tel',autocomplete:'tel',placeholder:'06 12 34 56 78',required:true})}${input('E-mail','email',{type:'email',autocomplete:'email',placeholder:'vous@exemple.fr'})}<label class="consent"><input type="checkbox" id="consent"><span>J’accepte que Groupe Joly Rénovation me recontacte au sujet de cette demande, par téléphone, SMS ou e-mail. <a href="https://groupejolyrenovation.fr" target="_blank" rel="noopener">En savoir plus</a>.</span></label><div class="hp"><label for="website">Site web</label><input id="website" tabindex="-1" autocomplete="off"></div>${nav()}`;
+      document.getElementById('consent').checked=state.consent;document.getElementById('consent').onchange=e=>state.consent=e.target.checked;['name','phone','email'].forEach(id=>document.getElementById(id).oninput=e=>state[id]=e.target.value);
+      bindNav(()=>{state.name=document.getElementById('name').value.trim();state.phone=document.getElementById('phone').value.trim();state.email=document.getElementById('email').value.trim();state.consent=document.getElementById('consent').checked;if(document.getElementById('website').value)return '';if(state.name.length<2)return 'Indiquez votre nom.';if(!/^(?:\+?33|0)[1-9](?:[ .-]?\d{2}){4}$/.test(state.phone))return 'Indiquez un numéro de téléphone français valide.';if(state.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(state.email))return 'Vérifiez votre adresse e-mail ou laissez le champ vide.';if(!state.consent)return 'Cochez la case pour demander à être recontacté(e).';return ''});return;
+    }
+    renderResult();
   }
-  const pro=T==='pro';
-  app.innerHTML=bar()+`<h2>Dernière étape : où vous envoyer votre étude ?</h2>
-  <form id="f" novalidate>
-   ${pro?`<label>Société *</label><input type="text" name="societe" maxlength="120" required>`:''}
-   <div class="row"><div><label>Prénom</label><input type="text" name="prenom" maxlength="80" autocomplete="given-name"></div>
-   <div><label>Nom *</label><input type="text" name="nom" maxlength="80" required autocomplete="family-name"></div></div>
-   <label>Téléphone *</label><input type="tel" name="telephone" maxlength="20" required autocomplete="tel" placeholder="06 12 34 56 78">
-   <label>E-mail</label><input type="email" name="email" maxlength="120" autocomplete="email">
-   <div class="row"><div><label>Code postal *</label><input type="text" name="code_postal" maxlength="5" inputmode="numeric" required autocomplete="postal-code"></div>
-   <div><label>Ville</label><input type="text" name="ville" maxlength="100" autocomplete="address-level2"></div></div>
-   <label>Adresse</label><input type="text" name="adresse" maxlength="200" autocomplete="street-address">
-   <input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off">
-   <label class="cons"><input type="checkbox" name="consentement" required> J'accepte d'être recontacté(e) par Groupe Joly Rénovation par téléphone, SMS ou e-mail au sujet de ma demande.</label>
-   <div class="err" id="er"></div>
-   <button class="btn" id="go">Recevoir mon étude gratuite</button>
-   <button type="button" class="back" id="bk">← Retour</button>
-  </form>`;
-  document.getElementById('bk').onclick=()=>{i--;render()};
-  document.getElementById('f').onsubmit=send;
-}
-async function send(e){
-  e.preventDefault();
-  const f=e.target, v=n=>(f.elements[n]?f.elements[n].value:'').trim(), er=document.getElementById('er');
-  if(v('site_web')) return; // robot
-  const tel=v('telephone').replace(/[^\d+]/g,''), cp=v('code_postal');
-  if(!v('nom')) return er.textContent='Merci d\'indiquer votre nom.';
-  if(tel.replace('+','').length<9) return er.textContent='Merci d\'indiquer un numéro de téléphone valide.';
-  if(!/^\d{5}$/.test(cp)) return er.textContent='Merci d\'indiquer un code postal à 5 chiffres.';
-  if(T==='pro'&&!v('societe')) return er.textContent='Merci d\'indiquer le nom de la société.';
-  if(!f.elements.consentement.checked) return er.textContent='Merci de cocher la case pour être recontacté(e).';
-  er.textContent=''; const go=document.getElementById('go'); go.disabled=true; go.textContent='Envoi…';
-  const utm={}; ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','ttclid'].forEach(k=>{if(qs.get(k))utm[k]=qs.get(k).slice(0,150)});
-  const src=(utm.gclid?'Google Ads':utm.fbclid?'Facebook':utm.ttclid?'TikTok':utm.utm_source||document.referrer.replace(/^https?:\/\/([^/]+).*/,'$1')||'Direct').slice(0,200);
-  const row={tunnel:T,type_client:T==='pro'?'pro':'particulier',prenom:v('prenom')||null,nom:v('nom'),telephone:tel,email:v('email')||null,
-    societe:v('societe')||null,adresse:v('adresse')||null,code_postal:cp,ville:v('ville')||null,
-    details:Object.assign({},A,{offre:OFFRE,utm,page:location.pathname}),source:(OFFRE!==T?'['+OFFRE+'] ':'')+src,consentement:true};
-  try{
-    const r=await fetch(SB_URL+'/rest/v1/leads',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)});
-    if(!r.ok) throw new Error(r.status);
-    if(window.gtag&&window.GADS_ID&&window.GADS_LABEL) gtag('event','conversion',{send_to:GADS_ID+'/'+GADS_LABEL});
-    if(window.fbq) fbq('track','Lead');
-    app.innerHTML=`<div class="ok"><div class="ic">✅</div><h2>Merci ${esc(v('prenom')||'')}, votre demande est bien reçue !</h2>
-     <p>Un conseiller Groupe Joly Rénovation vous appelle sous 24 h ouvrées pour préparer votre étude gratuite.</p>
-     <p>Pressé ? Appelez-nous : <a href="tel:+33744797536"><b>07 44 79 75 36</b></a></p></div>`;
-  }catch(x){
-    go.disabled=false; go.textContent='Recevoir mon étude gratuite';
-    er.innerHTML='L\'envoi n\'a pas fonctionné. Réessayez ou appelez-nous au <a href="tel:+33744797536">07 44 79 75 36</a>.';
-  }
-}
-render();
+  async function lookup(q){const box=document.getElementById('suggestions');if(!box)return;try{const r=await fetch('https://api-adresse.data.gouv.fr/search/?q='+encodeURIComponent(q)+'&limit=5&type=housenumber');if(!r.ok)throw 0;const data=await r.json();suggestions=data.features||[];box.innerHTML=suggestions.map((f,i)=>`<button type="button" data-index="${i}">${esc(f.properties.label)}</button>`).join('');box.hidden=!suggestions.length;box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=suggestions[Number(b.dataset.index)],p=f.properties;state.address=p.name||p.label;state.postcode=p.postcode||'';state.city=p.city||'';state.lat=f.geometry.coordinates[1];state.lon=f.geometry.coordinates[0];selectedAddress=true;document.getElementById('address').value=state.address;document.getElementById('postcode').value=state.postcode;document.getElementById('city').value=state.city;box.hidden=true});}catch(e){box.hidden=true}}
+  function estimate(){const dept=state.postcode.slice(0,2);const sun=['04','05','06','09','11','12','13','24','30','31','32','33','34','40','46','47','64','65','66','81','82','83','84','2A','2B'].includes(dept);const kwc=Math.min(9,Math.max(3,Math.round((Number(state.electricKwh)||4500)/1000/1.5)*1.5));const prod=Math.round(kwc*(sun?1300:1150));const elecBill=Number(state.electricKwh)?Number(state.electricKwh)*.22:(Number(state.annualSpend)||0);const selfRate=.4;const pvSave=Math.round(Math.min(elecBill,prod*selfRate*.22+prod*(1-selfRate)*.04));const heatSpend=Number(state.annualSpend)||0;const heatSave=Math.round(heatSpend*.25);let mpr=0,aidText='';const isOwner=state.owner!=='locataire',eligibleHome=state.age==='plus15'&&state.home==='maison'&&isOwner;const n=Math.min(6,Number(state.occupants)||1),rfr=Number(state.income);const thresholds={1:[17363,22259,31185],2:[25393,32553,45842],3:[30540,39148,55196],4:[35676,45735,64550],5:[40835,52348,73907]};const inc=(thresholds[n]||thresholds[5]);let tier='unknown';if(rfr){tier=rfr<=inc[0]?'very-low':rfr<=inc[1]?'low':rfr<=inc[2]?'middle':'high';}if(state.mainProject==='pac'&&eligibleHome&&state.heating!=='elec'&&state.heating!=='bois'&&state.heating!=='autre'){mpr=({'very-low':5000,'low':4000,'middle':3000,'high':0})[tier]||0;}if(state.mainProject==='pac'){aidText=!eligibleHome?'Vérifier le statut de propriétaire, l’âge du logement et les conditions du parcours choisi.':!rfr?'Saisissez le revenu fiscal pour une première indication de tranche.':tier==='high'?'Pas de MaPrimeRénov’ par geste estimée avec les hypothèses saisies ; une prime CEE peut rester à vérifier.':`Ordre de grandeur MaPrimeRénov’ par geste : jusqu’à ${euro(mpr)} selon le barème indicatif utilisé. La prime CEE dépend de l’offre et des caractéristiques de l’équipement.`;}else if(state.mainProject==='cet'){aidText='Prime CEE éventuellement mobilisable selon l’équipement et l’offre du signataire. Montant à confirmer avant signature ; MaPrimeRénov’ n’est pas automatiquement applicable.';}else{aidText='Les aides solaires dépendent de la puissance, du raccordement, du mode de valorisation et des barèmes en vigueur. Montant à confirmer avec une étude technique.';}return{kwc,prod,pvSave,heatSave,elecBill,heatSpend,mpr,aidText,sun,tier}}
+  function renderResult(){const r=estimate();body.innerHTML=`<div class="step-kicker">Votre première estimation</div><h2 class="step-title">Les ordres de grandeur de votre projet</h2><p class="step-help">Basés sur les informations saisies pour ${esc(state.city||state.postcode)}. Les montants ne sont pas un devis.</p><div class="result-box"><h3>Potentiel solaire indicatif</h3><div class="result-metric"><span>Puissance de départ étudiée</span><b>≈ ${String(r.kwc).replace('.',',')} kWc</b></div><div class="result-metric"><span>Production annuelle estimée</span><b>≈ ${euro(r.prod).replace(' €','')} kWh</b></div><div class="result-metric"><span>Économies annuelles possibles</span><b>≈ ${euro(r.pvSave)}/an</b></div></div><div class="result-box ${r.mpr?'':'warning'}"><h3>Chauffage et aides à vérifier</h3><p>${esc(r.aidText)}</p>${r.heatSpend?`<div class="result-metric"><span>Économie chauffage indicative (hypothèse 25 %)</span><b>≈ ${euro(r.heatSave)}/an</b></div>`:''}</div><p class="fine">Hypothèses simplifiées : productible moyen selon le département, autoconsommation solaire estimée à 40 %, valorisation du surplus conventionnelle. Les économies réelles varient selon l’orientation, l’ombrage, les habitudes, les tarifs et les équipements. Barèmes d’aides susceptibles d’évoluer. La catégorie de revenus et le montant final sont à confirmer sur les justificatifs et auprès des organismes compétents.</p><div class="nav-buttons"><button type="button" class="btn btn-quiet" id="back">← Modifier mes réponses</button><button type="button" class="btn btn-primary" id="send">Envoyer ma demande</button></div><div class="error" id="error" role="alert"></div><div id="sendStatus" aria-live="polite"></div>`;document.getElementById('back').onclick=()=>{step=3;render()};document.getElementById('send').onclick=sendLead;}
+  async function sendLead(){const btn=document.getElementById('send'),error=document.getElementById('error');if(!state.consent||!state.name||!state.phone){error.textContent='Retournez à l’étape précédente et vérifiez vos coordonnées ainsi que votre consentement.';return}btn.disabled=true;btn.textContent='Envoi…';const u={};['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','ttclid'].forEach(k=>{const v=qs.get(k);if(v)u[k]=v.slice(0,150)});const r=estimate();const source=u.gclid?'Google Ads':u.fbclid?'Facebook':u.ttclid?'TikTok':u.utm_source||document.referrer||'Direct';const detail={simulateur:true,offre:state.offer,adresse:state.address,ville:state.city,coordonnees:state.lat&&state.lon?{lat:state.lat,lon:state.lon}:null,logement:state.home,statut:state.owner,age_logement:state.age,chauffage:state.heating,depense_chauffage_annuelle:Number(state.annualSpend)||null,consommation_electricite_kwh:Number(state.electricKwh)||null,projet:state.mainProject,occupants:Number(state.occupants),revenu_fiscal:Number(state.income)||null,estimation:{puissance_kwc:r.kwc,production_kwh_an:r.prod,economie_solaire_eur_an:r.pvSave,economie_chauffage_eur_an:r.heatSave,aide_indicative:r.aidText},utm:u,page:location.pathname};const payload={tunnel:state.mainProject==='pac'||state.mainProject==='cet'?'pac':'pv',type_client:'particulier',nom:state.name.slice(0,80),telephone:state.phone.replace(/[^0-9+]/g,'').slice(0,25),email:state.email.slice(0,120)||null,adresse:state.address.slice(0,200),code_postal:state.postcode,ville:state.city.slice(0,100)||null,source:('Étude auto · '+source).slice(0,200),details,consentement:true};try{const res=await fetch(SB_URL+'/rest/v1/leads',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)});if(!res.ok)throw new Error('HTTP '+res.status);body.innerHTML=`<div class="success"><div class="check" aria-hidden="true">✓</div><h2>Merci, ${esc(state.name.split(' ')[0])} !</h2><p>Votre demande a bien été transmise à Groupe Joly Rénovation. Un conseiller pourra vérifier les hypothèses et les aides applicables.</p><p><a class="btn btn-primary" href="tel:+33744797536">Appeler le 07 44 79 75 36</a></p><p class="fine">Votre référence de demande est enregistrée avec les réponses que vous avez fournies.</p></div>`;progress.style.width='100%';stepText.textContent='Demande envoyée';}catch(e){btn.disabled=false;btn.textContent='Réessayer l’envoi';error.textContent='Nous n’avons pas pu transmettre la demande. Vérifiez votre connexion ou appelez le 07 44 79 75 36.'}}
+  render();
+})();
 </script>
 </body>
 </html>
